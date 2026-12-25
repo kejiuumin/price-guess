@@ -7,10 +7,10 @@ const root = resolve(fileURLToPath(new URL('../dist/', import.meta.url)));
 const type = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain' };
 const port = Number(process.env.PORT ?? 5178);
 createServer(async (req, res) => {
-  const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  const file = resolve(root, '.' + (path.endsWith('/') ? path + 'index.html' : path));
-  const t = type[extname(file)];
   try {
+    const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    const file = resolve(root, '.' + (path.endsWith('/') ? path + 'index.html' : path));
+    const t = type[extname(file)];
     if (!t || !file.startsWith(root + sep)) throw 0;
     const body = await readFile(file);
     res.writeHead(200, { 'content-type': t + '; charset=utf-8' }).end(body);

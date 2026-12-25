@@ -6,7 +6,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { findPrice } from './extract.mjs';
 
-const API = 'https://www.genrank.com/api/v2';
+const API = process.env.GENRANK_API_URL ?? 'https://www.genrank.com/api/v2'; // 테스트에서만 바꾼다
 const KEY = process.env.GENRANK_API_KEY;
 if (!KEY) throw new Error('GENRANK_API_KEY 환경 변수가 필요해요');
 
@@ -48,14 +48,14 @@ const root = new URL('../', import.meta.url);
 const { products } = JSON.parse(await readFile(new URL('data/products.json', root), 'utf8'));
 
 const res = await fetch(`${API}/questions/results?slugs=${QUESTIONS.join(',')}&language=ko`, {
-  headers: { Authorization: `Bearer ${KEY}` },
+  headers: { Authorization: `Bearer ${KEY}` }, signal: AbortSignal.timeout(60000),
 });
 if (!res.ok) throw new Error(`GenRank API 오류 ${res.status}`);
 const { results } = await res.json();
 
 const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
 // 링크에 쓸 분야 이름: GET /categories
-const catRes = await fetch(`${API}/categories?language=ko`, { headers: { Authorization: `Bearer ${KEY}` } });
+const catRes = await fetch(`${API}/categories?language=ko`, { headers: { Authorization: `Bearer ${KEY}` }, signal: AbortSignal.timeout(60000) });
 if (!catRes.ok) throw new Error(`GenRank API 오류 ${catRes.status}`);
 const used = new Set(results.map((r) => r.question.categories[0]));
 const names = Object.fromEntries((await catRes.json()).categories.filter((c) => used.has(c.key)).map((c) => [c.key, c.name_ko]));

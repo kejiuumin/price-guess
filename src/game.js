@@ -2,6 +2,7 @@ import { judge, pickDeck, dailyDeck, today } from './game-rules.js';
 import { play, setupButton } from './sound.js';
 import { ART } from './art.js';
 import { esc, won, short, gapText, aiName, cleanQuote, questionUrl } from './format.js';
+import { readWatch, watchText } from './watch.js';
 
 const ROUNDS = 5, MIN = 10000, MAX = 5000000, START = 100000;
 const $ = (s) => document.querySelector(s);
@@ -60,7 +61,7 @@ const daily = () => { try { return JSON.parse(localStorage.getItem('daily')) ?? 
 function saveDaily(line) {
   const d = daily(), day = today();
   if (d.date === day) return d;
-  const next = { date: day, line, streak: d.date === today(-1) ? d.streak + 1 : 1 };
+  const next = { date: day, line, streak: d.date === today(-1) ? d.streak + 1 : 1, days: [...(d.days ?? (d.date ? [d.date] : [])), day].slice(-14) };
   try { localStorage.setItem('daily', JSON.stringify(next)); } catch { /* 기록 없이도 된다 */ }
   return next;
 }
@@ -81,8 +82,23 @@ function route() {
     $('#record').textContent = r.games ? `지금까지 ${r.games}판, 최고 기록 ${r.best}승` : `5문제, 1분이면 끝나요`;
     const d = daily();
     $('#today').textContent = d.date === today() ? `오늘의 5문제 완료: ${d.line}` : '오늘의 5문제';
+    drawHome(d);
   }
   scrollTo(0, 0);
+}
+
+/** 최근 7일 출석과 담아 둔 제품 */
+function drawHome(d) {
+  const days = d.days ?? (d.date ? [d.date] : []);
+  $('#days').innerHTML = [-6, -5, -4, -3, -2, -1, 0].map((n) => {
+    const day = today(n), did = days.includes(day), name = '일월화수목금토'[new Date(day).getUTCDay()];
+    return `<li class="${did ? 'did' : ''}${n ? '' : ' now'}" aria-label="${name}요일 ${did ? '했어요' : '안 했어요'}">${name}</li>`;
+  }).join('');
+  const alive = d.date === today() || d.date === today(-1);
+  if (d.date) $('#streak').textContent = d.date === today() ? `${d.streak}일 연속! 내일은 새 5문제가 나와요` : alive ? `오늘 하면 ${d.streak + 1}일 연속이에요` : '오늘부터 다시 이어 가 보세요';
+  const w = readWatch(), kept = products.filter((p) => p.id in w);
+  $('#watch').hidden = !kept.length;
+  $('#watch-list').innerHTML = kept.map((p) => `<li><a href="p/${p.id}/"><span class="thumb">${ART[p.art]}</span><span class="who"><b>${esc(p.name)}</b><small>${watchText(w[p.id], p.ai?.price, short)}</small></span></a></li>`).join('');
 }
 
 const exact = (p) => judge(p.price, p.ai.price, p.price) === 'draw';
@@ -151,7 +167,7 @@ function ask() {
     amount.value = guess ? guess.toLocaleString('ko-KR') : ''; show('text');
   };
   document.querySelectorAll('.step').forEach((b) => (b.onclick = () => { touched = true; guess = Math.max(MIN, guess + b.dataset.d * 10000); show(); bump(amount); play('tick'); }));
-  $('form').onsubmit = (e) => { e.preventDefault(); if (!go.disabled) reveal(p, guess); };
+  $('#game form').onsubmit = (e) => { e.preventDefault(); if (!go.disabled) reveal(p, guess); };
   show();
   play('drop');
 }
@@ -241,16 +257,23 @@ function finish() {
 }
 
 let checkedAt;
+// 자료를 받는 동안에도 게임 주소로 오면 기다리는 화면을 보여 주고, 3초가 넘으면 느리다고 알린다.
+const waiting = () => { const on = /^#play/.test(location.hash); $('#home').hidden = on; $('#game').hidden = !on; document.body.classList.toggle('home', !on); };
+const slow = setTimeout(() => { const m = $('#game .msg'); if (m) m.textContent = '연결이 느려요. 문제를 계속 가져오고 있어요'; }, 3000);
+addEventListener('hashchange', waiting); waiting();
 try {
   const [a, b] = await Promise.all(['data/products.json', 'data/ai-prices.json'].map(async (u) => {
-    const r = await fetch(u); if (!r.ok) throw new Error(u); return r.json();
+    const r = await fetch(u, { signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error(u); return r.json();
   }));
   checkedAt = a.checkedAt; week = b.week; cats = a.categories;
   products = a.products.filter((p) => b.prices[p.id]).map((p) => ({ ...p, ai: b.prices[p.id] }));
+  if (!products.length) throw new Error('empty');
+  clearTimeout(slow); removeEventListener('hashchange', waiting);
   setupButton($('#sound'));
   addEventListener('hashchange', route);
   route();
 } catch {
-  $('#home').hidden = true; $('#game').hidden = false;
-  $('#game').innerHTML = '<p class="msg">문제를 불러오지 못했어요.</p><button class="go" onclick="location.reload()">다시 불러오기</button>';
+  clearTimeout(slow); removeEventListener('hashchange', waiting);
+  $('#home').hidden = true; $('#game').hidden = false; document.body.classList.remove('home');
+  $('#game').innerHTML = '<p class="msg" role="alert">문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p><button class="go" onclick="location.reload()">다시 불러오기</button><a class="go second" href="check/">제품별 가격 먼저 보기</a>';
 }

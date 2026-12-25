@@ -9,7 +9,7 @@ const SITE = process.env.SITE_URL ?? 'https://kejiuumin.github.io/price-guess/';
 const NAME = 'AI보다 잘 맞혀?';
 const root = new URL('../', import.meta.url), dist = new URL('dist/', root);
 const json = async (f) => JSON.parse(await readFile(new URL(f, root), 'utf8'));
-const data = await json('data/products.json'), ai = await json('data/ai-prices.json'), history = await json('data/history.json');
+const data = await json('data/products.json'), ai = await json('data/ai-prices.json'), history = await json('data/history.json'), status = await json('data/status.json');
 const products = data.products.map((p) => ({ ...p, ai: ai.prices[p.id] }));
 const live = products.filter((p) => p.ai);
 const off = (v, p) => ((v - p.price) / p.price) * 100;
@@ -24,8 +24,14 @@ const yes = group(true), no = group(false);
 const cheaper = live.filter((p) => off(p.ai.price, p) < -1).length;
 const found = yes.n >= 5 && no.n >= 5 && no.avg > yes.avg * 1.5;
 
-const source = `<p>AI가 말한 가격 출처: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a> (${ai.week} 주 측정). 평균과 차이는 이 사이트가 계산했어요.</p>
+const source = `<p>AI가 말한 가격 출처: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a> (${ai.week} 주 측정, ${status.checkedAt}에 새 측정 확인). 평균과 차이는 이 사이트가 계산했어요.</p>
   <p>정답은 ${data.checkedAt}에 확인한 ${esc(data.rule)} 지금 가격은 달라졌을 수 있어요.</p>`;
+
+// 새 자료를 못 받았으면 모든 페이지 맨 위에 알린다. 오래된 자료인지는 page.js가 여는 날짜로 한 번 더 본다.
+const notice = `<p class="notice" id="notice" role="status" data-week="${ai.week}"${status.ok ? ' hidden' : ''}>GenRank.com에서 새 측정을 받지 못했어요. 지금은 ${ai.week} 주 자료를 보여 드려요.</p>`;
+/** 그 제품의 가격이 나온 GenRank.com 질문 (여러 개면 첫 번째) */
+const origin = (p) => (p.ai ? `<p class="src"><a href="${questionUrl(p.ai.said[0].slug)}" target="_blank" rel="noopener">GenRank.com 질문: ${esc(p.ai.said[0].question)}</a> · ${ai.week} 주</p>` : '');
+const catLinks = (list) => [...new Set(list.flatMap((p) => p.ai?.said.map((s) => s.category) ?? []))].map((k) => `<a href="${categoryUrl(k)}" target="_blank" rel="noopener">${esc(ai.categories?.[k] ?? k)}</a>`).join(', ');
 
 async function page(path, { title, desc, body, up, og, bodyClass = '', script = '', ld }) {
   const url = SITE + path;
@@ -50,6 +56,7 @@ async function page(path, { title, desc, body, up, og, bodyClass = '', script = 
 <link rel="stylesheet" href="${up}style.css">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replaceAll('<', '\\u003c')}</script>` : ''}
 </head>
 <body class="${bodyClass}">
+${notice}
 ${body}
 ${script}
 </body>
@@ -64,7 +71,7 @@ const verdict = (p) => {
   if (Math.abs(d) <= 1) return 'AI가 공식몰 가격을 그대로 말해요';
   return `AI는 공식몰보다 ${short(Math.abs(p.ai.price - p.price))} ${d < 0 ? '싸게' : '비싸게'} 말해요`;
 };
-const row = (p, up) => `<li data-name="${esc(`${p.name} ${p.mall} ${p.spec}`.toLowerCase())}"><a href="${up}p/${p.id}/"><span class="thumb">${ART[p.art]}</span><span class="who"><b>${esc(p.name)}</b><small>${esc(verdict(p))}</small></span><span class="won">${won(p.price)}</span></a></li>`;
+const row = (p, up) => `<li data-name="${esc(`${p.name} ${p.mall} ${p.spec}`.toLowerCase())}"><a href="${up}p/${p.id}/"><span class="thumb">${ART[p.art]}</span><span class="who"><b>${esc(p.name)}</b><small>${esc(verdict(p))}</small></span><span class="won">${won(p.price)}</span></a>${origin(p)}</li>`;
 const catNav = (up, now) => `<nav class="cats" aria-label="카테고리">${data.categories.map((c) => `<a href="${up}c/${c.id}/"${c.id === now ? ' aria-current="page"' : ''}>${c.name}</a>`).join('')}</nav>`;
 const discovery = (up) => (!found ? '' : `<section class="find">
   <h2>AI가 “공식몰 가격”이라고 하면<br>훨씬 덜 벗어났어요</h2>
@@ -73,6 +80,7 @@ const discovery = (up) => (!found ? '' : `<section class="find">
     <div class="bad"><dt>그런 말 없이 가격만 말했을 때</dt><dd style="--w:100%"><b>평균 ${pct(no.avg)} 차이</b></dd><dd class="n">${no.n}번 중 ${no.hit}번만 공식몰과 1% 이내</dd></div>
   </dl>
   <p>그래서 가격은 이렇게 물어보는 게 좋아요. 이 사이트의 제품 ${live.length}개, AI 답변 ${said.length}번을 공식몰 가격과 비교한 결과예요. 전체 AI 답변을 대표하지는 않아요.</p>
+  <p class="refs">${ai.week} 주 GenRank.com 자료: ${catLinks(live)}</p>
   <button type="button" class="go second copy" data-copy="[제품 이름] 제조사 공식몰 판매가가 얼마야? 할인가 말고 정가로, 공식몰 링크도 같이 알려 줘.">질문 복사하기</button>
   ${up === null ? '<a class="more" href="check/">제품별로 확인하기</a>' : ''}
 </section>`);
@@ -99,6 +107,16 @@ await page('', {
   <a class="go" href="#play">가격 맞히러 가기</a>
   <a class="go second" id="today" href="#play-today">오늘의 5문제</a>
   <p class="sub" id="record">5문제, 1분이면 끝나요</p>
+  <div class="days"><ol id="days" aria-label="최근 7일 동안 오늘의 5문제를 한 날">${'<li></li>'.repeat(7)}</ol><p id="streak">매일 새 5문제가 나오고, AI가 말하는 가격은 매주 다시 확인해요</p></div>
+</section>
+<section>
+  <h2>지금 사려는 제품이 있나요?</h2>
+  <p>보고 있는 가격을 넣으면 공식몰·AI 가격과 바로 비교해 드려요.</p>
+  <form class="ask" action="check/"><input type="search" name="q" aria-label="사려는 제품" placeholder="에어팟, 삼성, 의자" autocomplete="off"><button class="go">찾기</button></form>
+</section>
+<section id="watch" hidden>
+  <h2>담아 둔 제품</h2>
+  <ul class="list" id="watch-list"></ul>
 </section>
 <section>
   <h2>골라서 맞히기</h2>
@@ -113,7 +131,8 @@ ${discovery(null)}
 </section>
 </div>
 <header id="bar-top" hidden><a class="logo" href="#">${NAME}</a><ol id="score" aria-label="라운드 결과"></ol></header>
-<main id="game" aria-live="polite" hidden><p class="msg">문제를 가져오고 있어요</p></main>
+<main id="game" aria-live="polite" hidden><p class="msg" role="status">문제를 가져오고 있어요</p></main>
+<noscript><p class="notice">게임은 자바스크립트를 켜야 할 수 있어요. <a href="check/">제품별 가격 확인</a>은 그대로 볼 수 있어요.</p></noscript>
 <footer>
   <button type="button" id="sound" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="mute" d="M17 9.5l5 5M22 9.5l-5 5"/></svg><span>소리 꺼짐</span></button>
   ${source}
@@ -183,8 +202,14 @@ for (const p of products) {
     <ul class="rows">${a.ais.length > 1 ? `<li><span>${esc(aiName(a.ais))}</span><b>${won(a.price)}</b><span class="gap">${gapText(a.price, p.price)}</span></li>` : ''}${a.ais.map((x) => `<li><span>${esc(x.ai)}</span><b>${won(x.price)}</b><span class="gap">${gapText(x.price, p.price)}</span></li>`).join('')}</ul>` : ''}
   </div>
   ${p.memberPrice ? `<p class="refs">회원으로 로그인하면 ${won(p.memberPrice)}이에요. 회원 할인은 비교에서 뺐어요.</p>` : ''}
+  <form class="seen" id="seen" data-price="${p.price}" data-ai="${a?.price ?? ''}">
+    <label for="seen-price">지금 보고 있는 가격이 얼마예요?</label>
+    <div class="ask"><input id="seen-price" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="예: ${Math.round(p.price * 0.9 / 1000) * 1000}"><button class="go">비교하기</button></div>
+    <div id="seen-result" role="status"></div>
+  </form>
   <a class="go gap-top" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.mall)} 공식몰에서 지금 가격 보기</a>
   <button type="button" class="go second copy" data-copy="${esc(`${p.name} (${p.spec}) 제조사 공식몰 판매가가 얼마야? 할인가 말고 정가로, 공식몰 링크도 같이 알려 줘.`)}">AI에게 다시 물어볼 질문 복사하기</button>
+  <button type="button" class="go second" id="keep" data-id="${p.id}" data-ai="${a?.price ?? ''}" hidden>담아 두고 다음 주에 다시 보기</button>
   ${a ? `<h2>AI가 실제로 한 말</h2>
   ${a.said.map((s) => `<blockquote><strong>${esc(s.ai)}</strong> <b>${won(s.price)}</b>${saysOfficial(s.quote) ? ' <em>공식 가격이라고 말함</em>' : ''}<p>${esc(cleanQuote(s.quote))}</p><a href="${questionUrl(s.slug)}" target="_blank" rel="noopener">GenRank.com 질문: ${esc(s.question)}</a> <small>${s.measuredAt} 측정</small></blockquote>`).join('\n  ')}
   <p class="refs">“31만 원대”처럼 말하면 가운데 값인 31만 5천원으로 계산했어요. GenRank.com 순위: ${keys.map((k) => `<a href="${categoryUrl(k)}" target="_blank" rel="noopener">${esc(ai.categories?.[k] ?? k)}</a>`).join(', ')}</p>` : ''}
