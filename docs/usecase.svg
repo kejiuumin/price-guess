@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 900" font-family="Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" role="img" aria-label="AI보다 잘 맞혀? 유스케이스 다이어그램">
+<title>유스케이스 다이어그램</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#5b606b" stroke-width="1.6"/></marker></defs>
+<rect width="1080" height="900" fill="#fff"/><rect x="210" y="30" width="650" height="840" rx="10" fill="#fffbe6" stroke="#16181d" stroke-width="2"/><text x="535" y="62" text-anchor="middle" font-size="21" font-weight="800" fill="#16181d">AI보다 잘 맞혀?</text>
+<path d="M124 455L255 115" stroke="#16181d" stroke-width="1.5"/>
+<path d="M124 455L255 205" stroke="#16181d" stroke-width="1.5"/>
+<path d="M124 455L255 305" stroke="#16181d" stroke-width="1.5"/>
+<path d="M124 455L255 415" stroke="#16181d" stroke-width="1.5"/>
+<path d="M124 455L255 515" stroke="#16181d" stroke-width="1.5"/>
+<path d="M124 455L255 615" stroke="#16181d" stroke-width="1.5"/>
+<path d="M124 455L255 715" stroke="#16181d" stroke-width="1.5"/>
+<path d="M124 455L255 815" stroke="#16181d" stroke-width="1.5"/>
+<path d="M945 225L825 305" stroke="#16181d" stroke-width="1.5"/>
+<path d="M945 405L825 305" stroke="#16181d" stroke-width="1.5"/>
+<path d="M615 115L465 115" stroke="#5b606b" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<path d="M440 135L640 185" stroke="#5b606b" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<path d="M465 205L615 205" stroke="#5b606b" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<path d="M720 274L720 236" stroke="#5b606b" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<path d="M616 404L464 411" stroke="#5b606b" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<path d="M634 472L446 433" stroke="#5b606b" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<path d="M616 604L464 611" stroke="#5b606b" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<path d="M446 633L634 672" stroke="#5b606b" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<rect x="508" y="105" width="64" height="20" fill="#fffbe6"/><text x="540" y="120" text-anchor="middle" font-size="13" fill="#5b606b">«extend»</text>
+<rect x="508" y="150" width="64" height="20" fill="#fffbe6"/><text x="540" y="165" text-anchor="middle" font-size="13" fill="#5b606b">«include»</text>
+<rect x="508" y="195" width="64" height="20" fill="#fffbe6"/><text x="540" y="210" text-anchor="middle" font-size="13" fill="#5b606b">«include»</text>
+<rect x="688" y="245" width="64" height="20" fill="#fffbe6"/><text x="720" y="260" text-anchor="middle" font-size="13" fill="#5b606b">«include»</text>
+<rect x="508" y="398" width="64" height="20" fill="#fffbe6"/><text x="540" y="412" text-anchor="middle" font-size="13" fill="#5b606b">«extend»</text>
+<rect x="508" y="442" width="64" height="20" fill="#fffbe6"/><text x="540" y="458" text-anchor="middle" font-size="13" fill="#5b606b">«extend»</text>
+<rect x="508" y="598" width="64" height="20" fill="#fffbe6"/><text x="540" y="612" text-anchor="middle" font-size="13" fill="#5b606b">«extend»</text>
+<rect x="508" y="642" width="64" height="20" fill="#fffbe6"/><text x="540" y="658" text-anchor="middle" font-size="13" fill="#5b606b">«include»</text>
+<ellipse cx="360" cy="115" rx="105" ry="31" fill="#fff" stroke="#16181d" stroke-width="2"/><text x="360" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#16181d">AI 답 채점하기</text><text x="360" y="133" text-anchor="middle" font-size="12" fill="#5b606b">FR-01</text>
+<ellipse cx="360" cy="205" rx="105" ry="31" fill="#fff" stroke="#16181d" stroke-width="2"/><text x="360" y="206" text-anchor="middle" font-size="16" font-weight="700" fill="#16181d">실제 AI 답 채점 보기</text><text x="360" y="223" text-anchor="middle" font-size="12" fill="#5b606b">FR-02</text>
+<ellipse cx="360" cy="305" rx="105" ry="31" fill="#fff" stroke="#16181d" stroke-width="2"/><text x="360" y="306" text-anchor="middle" font-size="16" font-weight="700" fill="#16181d">제품 찾기</text><text x="360" y="323" text-anchor="middle" font-size="12" fill="#5b606b">FR-04</text>
+<ellipse cx="360" cy="415" rx="105" ry="31" fill="#fff" stroke="#16181d" stroke-width="2"/><text x="360" y="416" text-anchor="middle" font-size="16" font-weight="700" fill="#16181d">제품 가격 확인하기</text><text x="360" y="433" text-anchor="middle" font-size="12" fill="#5b606b">FR-05</text>
+<ellipse cx="360" cy="515" rx="105" ry="31" fill="#fff" stroke="#16181d" stroke-width="2"/><text x="360" y="516" text-anchor="middle" font-size="16" font-weight="700" fill="#16181d">담은 제품 변화 보기</text><text x="360" y="533" text-anchor="middle" font-size="12" fill="#5b606b">FR-08</text>
+<ellipse cx="360" cy="615" rx="105" ry="31" fill="#fff" stroke="#16181d" stroke-width="2"/><text x="360" y="616" text-anchor="middle" font-size="16" font-weight="700" fill="#16181d">AI와 가격 맞히기</text><text x="360" y="633" text-anchor="middle" font-size="12" fill="#5b606b">FR-09</text>
+<ellipse cx="360" cy="715" rx="105" ry="31" fill="#fff" stroke="#16181d" stroke-width="2"/><text x="360" y="716" text-anchor="middle" font-size="16" font-weight="700" fill="#16181d">기록과 출석 보기</text><text x="360" y="733" text-anchor="middle" font-size="12" fill="#5b606b">FR-11</text>
+<ellipse cx="360" cy="815" rx="105" ry="31" fill="#fff" stroke="#16181d" stroke-width="2"/><text x="360" y="816" text-anchor="middle" font-size="16" font-weight="700" fill="#16181d">찾은 사실 보기</text><text x="360" y="833" text-anchor="middle" font-size="12" fill="#5b606b">FR-13, 14</text>
+<ellipse cx="720" cy="115" rx="105" ry="31" fill="#fff" stroke="#16181d" stroke-width="2"/><text x="720" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#16181d">다시 물을 질문 복사</text><text x="720" y="133" text-anchor="middle" font-size="12" fill="#5b606b">FR-03</text>
+<ellipse cx="720" cy="205" rx="105" ry="31" fill="#fff" stroke="#16181d" stroke-width="2"/><text x="720" y="206" text-anchor="middle" font-size="16" font-weight="700" fill="#16181d">답에서 가격 읽기</text><text x="720" y="223" text-anchor="middle" font-size="12" fill="#5b606b">공통 기능</text>
+<ellipse cx="720" cy="305" rx="105" ry="31" fill="#fff" stroke="#16181d" stroke-width="2"/><text x="720" y="306" text-anchor="middle" font-size="16" font-weight="700" fill="#16181d">새 측정 받기</text><text x="720" y="323" text-anchor="middle" font-size="12" fill="#5b606b">FR-15, 16</text>
+<ellipse cx="720" cy="400" rx="105" ry="31" fill="#fff" stroke="#16181d" stroke-width="2"/><text x="720" y="401" text-anchor="middle" font-size="16" font-weight="700" fill="#16181d">가게 가격 비교하기</text><text x="720" y="418" text-anchor="middle" font-size="12" fill="#5b606b">FR-06</text>
+<ellipse cx="720" cy="490" rx="105" ry="31" fill="#fff" stroke="#16181d" stroke-width="2"/><text x="720" y="491" text-anchor="middle" font-size="16" font-weight="700" fill="#16181d">제품 담기 · 빼기</text><text x="720" y="508" text-anchor="middle" font-size="12" fill="#5b606b">FR-07</text>
+<ellipse cx="720" cy="600" rx="105" ry="31" fill="#fff" stroke="#16181d" stroke-width="2"/><text x="720" y="601" text-anchor="middle" font-size="16" font-weight="700" fill="#16181d">결과 복사하기</text><text x="720" y="618" text-anchor="middle" font-size="12" fill="#5b606b">FR-12</text>
+<ellipse cx="720" cy="690" rx="105" ry="31" fill="#fff" stroke="#16181d" stroke-width="2"/><text x="720" y="691" text-anchor="middle" font-size="16" font-weight="700" fill="#16181d">결과와 출석 저장</text><text x="720" y="708" text-anchor="middle" font-size="12" fill="#5b606b">FR-10</text>
+<g stroke="#0b57d0" stroke-width="3.5" fill="none" stroke-linecap="round"><circle cx="90" cy="418" r="15" fill="#fff"/><path d="M90 433V474M65 448H115M90 474L70 504M90 474L110 504"/></g><text x="90" y="528" text-anchor="middle" font-size="16" font-weight="800" fill="#16181d">사려는 사람</text><text x="90" y="547" text-anchor="middle" font-size="12.5" fill="#5b606b">AI에게 추천받은 사람</text>
+<g stroke="#16181d" stroke-width="3.5" fill="none" stroke-linecap="round"><circle cx="975" cy="173" r="15" fill="#fff"/><path d="M975 188V229M950 203H1000M975 229L955 259M975 229L995 259"/></g><text x="975" y="283" text-anchor="middle" font-size="16" font-weight="800" fill="#16181d">GitHub Actions</text><text x="975" y="302" text-anchor="middle" font-size="12.5" fill="#5b606b">매주 월·화요일</text>
+<g stroke="#16181d" stroke-width="3.5" fill="none" stroke-linecap="round"><circle cx="975" cy="358" r="15" fill="#fff"/><path d="M975 373V414M950 388H1000M975 414L955 444M975 414L995 444"/></g><text x="975" y="468" text-anchor="middle" font-size="16" font-weight="800" fill="#16181d">GenRank.com</text><text x="975" y="487" text-anchor="middle" font-size="12.5" fill="#5b606b">API로 답변 제공</text>
+</svg>
