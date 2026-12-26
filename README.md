@@ -6,7 +6,7 @@
 ChatGPT나 제미나이가 추천해 준 답을 붙여 넣으면 가격마다 제조사 공식몰과 맞춰 봅니다.<br>
 AI보다 가격을 잘 맞히는지 겨루는 게임도 있습니다.
 
-### [▶ 바로 해 보기](https://kejiuumin.github.io/price-guess/) · [제품별 가격](https://kejiuumin.github.io/price-guess/check/) · [시연 영상](https://www.youtube.com/watch?v=qvcafWYCIds)
+### [▶ 바로 해 보기](https://kejiuumin.github.io/price-guess/) · [제품별 가격](https://kejiuumin.github.io/price-guess/check/) · [시연 영상](https://youtu.be/bBYaMX3wD_0)
 
 로그인 없음 · 붙여 넣은 글은 기기 밖으로 나가지 않음 · 휴대폰과 PC 모두 가능
 
