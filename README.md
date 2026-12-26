@@ -128,6 +128,12 @@ flowchart LR
 - **자동 갱신:** [`site.yml`](.github/workflows/site.yml)이 매주 월·화요일 오전 9시쯤 API를 다시 읽고 사이트를 새로 배포합니다. 실패하면 두 번 더 시도합니다([`scripts/update.mjs`](scripts/update.mjs)).
 - **원본으로 가는 링크:** AI가 한 말마다 GenRank.com의 **그 질문 페이지**와 측정한 때를, 제품과 카테고리마다 **그 분야 페이지**를 연결했습니다.
 
+## 요구사항과 규모
+
+기능 요구사항 16개와 비기능 요구사항 14개를 우선순위, 코드 위치, 확인한 방법과 함께 정리했습니다. IFPUG 방식으로 직접 센 기능점수는 약 103점입니다(품질이 아니라 규모를 나타내는 값).
+
+자세한 표: [docs/requirements.md](docs/requirements.md)
+
 ## 실행하기
 
 Node.js 24 이상만 있으면 됩니다. **설치할 패키지도, API 키도 필요 없습니다.**
