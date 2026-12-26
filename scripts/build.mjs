@@ -70,7 +70,8 @@ ${script}
 </html>
 `);
 }
-const top = (up) => `<header><a class="logo" href="${up}">${NAME}</a><nav><a href="${up}check/">가격 확인</a><a href="${up}#play">게임</a></nav></header>`;
+// 모든 화면에 같은 메뉴를 두고, 지금 있는 곳을 표시한다
+const top = (up, now = 'check') => `<header class="top"><a class="logo" href="${up || '#'}">${NAME}</a><nav aria-label="메뉴">${[['mark', up || '#', '채점'], ['check', `${up}check/`, '가격 찾기'], ['play', `${up}#play`, '게임']].map(([k, href, name]) => `<a href="${href}" data-nav="${k}"${k === now ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav></header>`;
 
 const verdict = (p) => {
   if (!p.ai) return '이번 주에는 가격을 말한 AI가 없어요';
@@ -78,7 +79,7 @@ const verdict = (p) => {
   if (Math.abs(d) <= 1) return p.max ? 'AI가 공식몰 가격 폭 안에서 말해요' : 'AI가 공식몰 가격을 그대로 말해요';
   return `AI는 공식몰보다 ${short(Math.abs(officialGap(p.ai.price, p)))} ${d < 0 ? '싸게' : '비싸게'} 말해요`;
 };
-const row = (p, up) => `<li data-name="${esc(`${p.name} ${p.mall} ${p.spec}`.toLowerCase())}"><a href="${up}p/${p.id}/"><span class="thumb">${ART[p.art]}</span><span class="who"><b>${esc(p.name)}</b><small>${esc(verdict(p))}</small></span><span class="won">${won(p.price)}</span></a>${origin(p)}</li>`;
+const row = (p, up, src = true) => `<li data-name="${esc(`${p.name} ${p.mall} ${p.spec}`.toLowerCase())}"><a href="${up}p/${p.id}/"><span class="thumb">${ART[p.art]}</span><span class="who"><b>${esc(p.name)}</b><small>${esc(verdict(p))}</small></span><span class="won">${won(p.price)}</span></a>${src ? origin(p) : ''}</li>`;
 const catNav = (up, now) => `<nav class="cats" aria-label="카테고리">${data.categories.map((c) => `<a href="${up}c/${c.id}/"${c.id === now ? ' aria-current="page"' : ''}>${c.name}</a>`).join('')}</nav>`;
 // 두 번째 발견: 가격을 말한 답이 그 가격이 언제 것인지 밝혔는가 (src/read.js의 priceDate)
 const whenWeeks = Object.keys(when).sort(), priced = whenWeeks.reduce((n, w) => n + when[w].priced, 0), dated = whenWeeks.flatMap((w) => when[w].dated.map((d) => ({ ...d, week: w })));
@@ -124,38 +125,36 @@ await page('', {
   title: 'AI가 말한 가격 채점하기: 공식몰 가격과 비교', up: '', og: 'home', bodyClass: 'home',
   desc: 'ChatGPT나 제미나이가 추천해 준 답을 붙여 넣으면 가격마다 공식몰과 맞는지 채점해 드려요. AI보다 가격을 잘 맞히는지 겨루는 게임도 있어요.',
   script: ['art', 'format', 'game-rules', 'grade', 'read', 'sound', 'store', 'watch'].map((m) => `<link rel="modulepreload" href="${m}.js">`).join('') + '<script type="module" src="mark.js"></script><script type="module" src="game.js"></script><script type="module" src="page.js"></script>',
-  body: `<div id="home">
-<header><span class="logo">${NAME}</span><nav><a href="check/">가격 확인</a><a href="#play">게임</a></nav></header>
+  body: `${top('', 'mark')}
+<div id="home">
 <section class="hero">
   <h1>AI가 말한 가격,<br>채점해 드려요</h1>
-  <p class="lead">ChatGPT나 제미나이가 추천해 준 답을 붙여 넣으면, 결제하기 전에 공식몰 가격과 맞춰 봐요.</p>
-  <form id="mark"><label for="paste" class="off">AI가 준 답</label><textarea id="paste" rows="3" maxlength="30000" placeholder="AI가 준 답을 여기에 붙여 넣기"></textarea><button class="go">채점하기</button><p class="g-tip" id="paste-note" role="status">붙여 넣은 글은 이 기기에서만 읽어요. 어디로도 보내지 않아요.</p></form>
+  <ol class="how"><li>ChatGPT나 제미나이가 추천해 준 답을 복사해요</li><li>아래 칸에 붙여 넣어요</li><li>공식몰과 다른 가격을 빨간 펜으로 고쳐 드려요</li></ol>
+  <form id="mark"><label for="paste" class="off">AI가 준 답</label><textarea id="paste" rows="3" maxlength="30000" placeholder="AI가 준 답을 여기에 붙여 넣기"></textarea><button class="go">채점하기</button><button type="button" class="go second" id="try-one">답이 없으면 예시로 해 보기</button><p class="g-tip" id="paste-note" role="status">붙여 넣은 글은 이 기기에서만 읽어요. 어디로도 보내지 않아요.</p></form>
 </section>
 <section class="results">
-  <p class="try">이번 주 AI의 실제 답을 채점해 봤어요</p>
-  <div class="chips">${answers.map((x, i) => `<button type="button" data-sample="${i}" aria-pressed="${!i}">${esc(sampleName(x))}</button>`).join('')}</div>
+  <p class="try" id="try-title">예시: 이번 주 AI의 실제 답을 채점했어요</p>
+  <div class="chips" id="samples">${answers.map((x, i) => `<button type="button" data-sample="${i}" aria-pressed="${!i}">${esc(sampleName(x))}</button>`).join('')}</div>
   <div id="graded" aria-live="polite">${answers[0] ? sheetHtml(grade(answers[0].text, data.products), { checkedAt: data.checkedAt, from: `${esc(answers[0].ai)}의 답 · <a href="${questionUrl(answers[0].slug)}" target="_blank" rel="noopener">${esc(answers[0].question)}</a> · ${answers[0].week} 주` }) : ''}</div>
-</section>
-<section class="versus">
-  <h2>AI보다 잘 맞힐 수 있어요?</h2>
-  <p>진짜 파는 제품의 가격을 맞혀 보세요. AI가 말한 가격보다 가까우면 이겨요.</p>
-  <a class="go" href="#play">가격 맞히러 가기</a>
-  <a class="go second" id="today" href="#play-today">오늘의 5문제</a>
-  <p class="sub" id="record">5문제, 1분이면 끝나요</p>
-  <div class="days"><ol id="days" aria-label="최근 7일 동안 오늘의 5문제를 한 날">${'<li></li>'.repeat(7)}</ol><p id="streak">매일 새 5문제가 나오고, AI가 말하는 가격은 매주 다시 확인해요</p></div>
-</section>
-<section>
-  <h2>제품 이름으로 찾기</h2>
-  <p>보고 있는 가격을 넣으면 공식몰·AI 가격과 바로 비교해 드려요.</p>
-  <form class="ask" action="check/"><input type="search" name="q" aria-label="사려는 제품" placeholder="에어팟, 삼성, 의자" autocomplete="off"><button class="go">찾기</button></form>
 </section>
 <section id="watch" hidden>
   <h2>담아 둔 제품</h2>
   <ul class="list" id="watch-list"></ul>
 </section>
 <section>
-  <h2>골라서 맞히기</h2>
+  <h2>제품 이름으로 찾기</h2>
+  <p>보고 있는 가격을 넣으면 공식몰·AI 가격과 바로 비교해 드려요.</p>
+  <form class="ask" action="check/"><input type="search" name="q" aria-label="사려는 제품" placeholder="에어팟, 삼성, 의자" autocomplete="off"><button class="go">찾기</button></form>
+</section>
+<section class="versus">
+  <h2>AI보다 잘 맞힐 수 있어요?</h2>
+  <p>진짜 파는 제품의 가격을 맞혀 보세요. AI가 말한 가격보다 가까우면 이겨요.</p>
+  <a class="go" id="play-go" href="#play">가격 맞히러 가기</a>
+  <a class="go second" id="today" href="#play-today">오늘의 5문제</a>
+  <p class="sub" id="record">5문제, 1분이면 끝나요</p>
+  <p class="sub">분류를 골라서 맞히기</p>
   <div class="cats">${data.categories.map((c) => `<a href="#play-${c.id}">${c.name}</a>`).join('')}</div>
+  <div class="days"><ol id="days" aria-label="최근 7일 동안 오늘의 5문제를 한 날">${'<li></li>'.repeat(7)}</ol><p id="streak">매일 새 5문제가 나오고, AI가 말하는 가격은 매주 다시 확인해요</p></div>
 </section>
 ${lowerHtml}
 ${discovery(null)}
@@ -167,7 +166,7 @@ ${whenHtml}
   <a class="go" href="check/">${live.length}개 모두 확인하기</a>
 </section>
 </div>
-<header id="bar-top" hidden><a class="logo" href="#">${NAME}</a><ol id="score" aria-label="라운드 결과"></ol></header>
+<div id="bar-top" hidden><b id="mode"></b><ol id="score" aria-label="라운드 결과"></ol></div>
 <main id="game" aria-live="polite" hidden><p class="msg" role="status">문제를 가져오고 있어요</p></main>
 <noscript><p class="notice">채점과 게임은 자바스크립트를 켜야 할 수 있어요. <a href="check/">제품별 가격 확인</a>은 그대로 볼 수 있어요.</p></noscript>
 <footer>
@@ -186,8 +185,9 @@ await page('check/', {
   <h1>AI가 말한 가격,<br>믿고 사도 될까요?</h1>
   <p class="lead">결제하기 전에 제품을 찾아 공식몰 가격과 비교해 보세요.</p>
   <label class="find-box">제품 찾기<input type="search" id="q" placeholder="에어팟, 삼성, 의자" autocomplete="off"></label>
+  <nav class="cats jump" id="jump" aria-label="분류로 건너뛰기">${data.categories.map((c) => `<a href="#c-${c.id}">${c.name}</a>`).join('')}</nav>
   <p class="msg" id="none" hidden>아직 없는 제품이에요. 아래 질문을 복사해서 AI에게 공식몰 가격과 링크를 물어보세요.</p>
-  ${data.categories.map((c) => `<section class="group"><h2>${c.name}</h2><ul class="list">${products.filter((p) => p.cat === c.id).map((p) => row(p, '../')).join('')}</ul></section>`).join('\n  ')}
+  ${data.categories.map((c) => `<section class="group" id="c-${c.id}"><h2>${c.name}</h2><ul class="list">${products.filter((p) => p.cat === c.id).map((p) => row(p, '../')).join('')}</ul></section>`).join('\n  ')}
   ${discovery('../')}
 </main>
 <footer>${source}</footer>`,
@@ -204,6 +204,7 @@ for (const c of data.categories) {
     script: '<script type="module" src="../../page.js"></script>',
     body: `${top('../../')}
 <main class="doc">
+  <a class="crumb" href="../../check/">전체 제품</a>
   <h1>${c.name}</h1>
   <p class="lead">${shown.length}개 중 AI가 공식몰보다 싸게 말한 제품은 ${low}개, 거의 똑같이 말한 제품은 ${same}개예요.</p>
   <a class="go" href="../../#play-${c.id}">정답 보기 전에 게임으로 맞히기</a>
@@ -217,7 +218,7 @@ for (const c of data.categories) {
 
 for (const p of products) {
   const cat = data.categories.find((c) => c.id === p.cat);
-  const near = products.filter((x) => x.cat === p.cat && x.id !== p.id);
+  const same = products.filter((x) => x.cat === p.cat), i = same.indexOf(p), near = [...same.slice(i + 1), ...same.slice(0, i)];
   const a = p.ai, far = a && Math.max(...a.ais.map((x) => Math.abs(x.price - p.price)), p.price * 0.02);
   const at = (v) => 50 + ((v - p.price) / far) * 42;
   const weeks = Object.keys(history).sort().filter((w) => history[w][p.id]);
@@ -230,6 +231,7 @@ for (const p of products) {
     ld: { '@context': 'https://schema.org', '@type': 'WebPage', name: `${p.name} 가격, AI 말 믿어도 될까?`, about: { '@type': 'Product', name: p.name } },
     body: `${top('../../')}
 <main class="doc">
+  <a class="crumb" href="../../c/${p.cat}/">${cat.name}</a>
   <h1>${esc(p.name)} 가격,<br>AI 말 믿어도 될까?</h1>
   <p class="lead">${esc(verdict(p))}.</p>
   <div class="tag">
@@ -253,7 +255,8 @@ for (const p of products) {
   <p class="refs">“31만 원대”처럼 말하면 가운데 값인 31만 5천원으로 계산했어요. GenRank.com 순위: ${keys.map((k) => `<a href="${categoryUrl(k)}" target="_blank" rel="noopener">${esc(ai.categories?.[k] ?? k)}</a>`).join(', ')}</p>` : ''}
   ${weeks.length > 1 ? `<h2>주마다 달라진 AI 가격</h2><ul class="rows tag">${weeks.slice(-6).reverse().map((w) => `<li><span>${w} 주</span><b>${won(history[w][p.id])}</b></li>`).join('')}</ul>` : ''}
   <h2>다른 ${cat.name}</h2>
-  <ul class="list">${near.map((x) => row(x, '../../')).join('')}</ul>
+  <ul class="list">${near.slice(0, 5).map((x) => row(x, '../../', false)).join('')}</ul>
+  <a class="go second" href="../../c/${p.cat}/">${cat.name} ${near.length + 1}개 모두 보기</a>
   <a class="go second" href="../../#play-${p.cat}">${cat.name} 가격 맞히기 게임</a>
 </main>
 <footer>${source}</footer>`,
@@ -261,7 +264,7 @@ for (const p of products) {
 }
 // 없는 주소로 들어와도 할 일이 보이게. GitHub Pages는 어느 깊이에서든 이 파일을 주므로 전체 주소를 쓴다.
 const HOME = new URL(SITE).pathname;
-await page('404/', { title: '없는 페이지예요', desc: '찾는 페이지가 없어요.', up: HOME, og: 'home', body: `${top(HOME)}
+await page('404/', { title: '없는 페이지예요', desc: '찾는 페이지가 없어요.', up: HOME, og: 'home', body: `${top(HOME, "")}
 <main class="doc"><h1>없는 페이지예요</h1><p class="lead">주소가 바뀌었거나, 요즘 AI가 가격을 말하지 않아 목록에서 빠진 제품일 수 있어요.</p>
 <form class="ask" action="${HOME}check/"><input type="search" name="q" aria-label="사려는 제품" placeholder="에어팟, 삼성, 의자"><button class="go">찾기</button></form><a class="go second" href="${HOME}">첫 화면으로</a></main>` });
 await cp(new URL('404/index.html', dist), new URL('404.html', dist)); await rm(new URL('404/', dist), { recursive: true });

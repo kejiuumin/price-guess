@@ -17,3 +17,16 @@ export function readDaily(v = read('daily')) {
 }
 /** 담아 둔 제품: { 제품 id: 담을 때 AI가 말한 가격 } */
 export const readWatch = (v = read('watch')) => Object.fromEntries(Object.entries(obj(v)).filter(([id]) => /^[a-z0-9-]{1,60}$/.test(id)).slice(0, 200).map(([id, n]) => [id, count(n) || (Number.isFinite(n) && n > 0 && n < 1e9 ? n : null)]));
+// 하던 게임은 탭을 닫으면 사라지는 곳에 둔다. 깨졌거나 남이 바꾼 값이면 없는 것으로 본다
+const GAME = 'price-guess-game';
+export function readGame() {
+  try {
+    const g = JSON.parse(sessionStorage.getItem(GAME)), n = g.ids.length;
+    const ok = typeof g.mode === 'string' && n > 0 && n <= 5 && g.ids.every((x) => typeof x === 'string') && Number.isInteger(g.round) && g.round >= 0 && g.round < n
+      && Array.isArray(g.results) && (g.results.length === g.round || g.results.length === g.round + 1) && (!g.done || g.results.length === n)
+      && g.results.every((r) => Array.isArray(r) && Number.isFinite(r[0]) && r[0] > 0 && ['win', 'lose', 'draw'].includes(r[1]));
+    return ok ? g : null;
+  } catch { return null; }
+}
+export const saveGame = (g) => { try { sessionStorage.setItem(GAME, JSON.stringify(g)); } catch { /* 저장을 막아도 게임은 된다 */ } };
+export const dropGame = () => { try { sessionStorage.removeItem(GAME); } catch { /* 위와 같다 */ } };

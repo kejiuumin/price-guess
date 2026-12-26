@@ -23,7 +23,11 @@
     "at-lp60x": 150000,
     "mi-band-11-active": 37400,
     "poco-x8-pro": 549000,
-    "hurom-h310": 329000
+    "hurom-h310": 329000,
+    "a37": 450000,
+    "tab-a11-plus": 449900,
+    "redmi-pad2": 239800,
+    "galaxy-fit3": 59700
   },
   "2026-11-01": {
     "s26-fe": 1045000,
@@ -40,7 +44,13 @@
     "anker-liberty4nc": 92500,
     "anker-p40i": 55000,
     "hurom-h400": 459000,
-    "hurom-h310": 329000
+    "hurom-h310": 329000,
+    "a37": 598400,
+    "tab-a11-plus": 454500,
+    "redmi-pad2": 250000,
+    "galaxy-fit3": 89000,
+    "lg-b103w14": 200000,
+    "nike-vaporfly4": 148500
   },
   "2026-11-08": {
     "iphone-17e": 990000,
@@ -59,7 +69,12 @@
     "anker-q45": 93900,
     "anker-spaceone-pro": 187900,
     "mi-band-11-active": 36400,
-    "hurom-h310": 329000
+    "hurom-h310": 329000,
+    "a37": 598400,
+    "galaxy-fit3": 69800,
+    "bose-qc2": 359000,
+    "anker-motion300": 100000,
+    "nike-vaporfly4": 228700
   },
   "2026-11-15": {
     "ipad-a16": 600000,
@@ -87,7 +102,12 @@
     "poco-x8-pro": 549000,
     "asics-edge": 345000,
     "hurom-h400": 419000,
-    "hurom-h310": 329000
+    "hurom-h310": 329000,
+    "a37": 526700,
+    "redmi-pad2": 250000,
+    "galaxy-fit3": 76400,
+    "mi-band-10-pro": 99800,
+    "anker-motion300": 100000
   },
   "2026-11-22": {
     "sony-xm6": 429000,
@@ -114,7 +134,15 @@
     "poco-m8": 360000,
     "hurom-h400": 419000,
     "hurom-h310": 329000,
-    "sidiz-t80": 649000
+    "sidiz-t80": 649000,
+    "tab-a11-plus": 449900,
+    "redmi-pad2": 369800,
+    "galaxy-fit3": 61000,
+    "anker-motion300": 100000,
+    "ikea-abygda": 279000,
+    "ikea-valevag": 379000,
+    "hamilton-khaki": 1240000,
+    "nike-vaporfly4": 228700
   },
   "2026-11-29": {
     "tab-s10-fe": 750000,
@@ -140,7 +168,15 @@
     "mi-band-11-active": 35000,
     "poco-m8": 369900,
     "hurom-h400": 375000,
-    "hurom-h310": 289500
+    "hurom-h310": 289500,
+    "s26": 1403600,
+    "a37": 574200,
+    "redmi-pad2": 369800,
+    "galaxy-fit3": 84400,
+    "mi-band-10-pro": 107300,
+    "anker-motion300": 74500,
+    "helinox-zero-lt": 165000,
+    "nike-vaporfly4": 228700
   },
   "2026-12-06": {
     "ipad-a16": 550000,
@@ -163,7 +199,17 @@
     "mi-band-11-active": 39800,
     "poco-m8": 350000,
     "redmi-pad2-pro": 449800,
-    "sidiz-t80": 650000
+    "sidiz-t80": 650000,
+    "flip8": 1682100,
+    "a37": 473700,
+    "tab-a11-plus": 449900,
+    "redmi-pad2": 250000,
+    "galaxy-fit3": 72500,
+    "mi-band-10-pro": 99800,
+    "dji-lito-x1": 619000,
+    "bose-qc2": 359000,
+    "anker-motion300": 85000,
+    "nike-vaporfly4": 228700
   },
   "2026-12-13": {
     "lg-b182w13": 372000,
@@ -187,7 +233,16 @@
     "mi-band-11-active": 38200,
     "poco-m8": 360000,
     "hurom-h400": 419000,
-    "hurom-h310": 329000
+    "hurom-h310": 329000,
+    "a37": 598400,
+    "tab-a11-plus": 449900,
+    "redmi-pad2": 279800,
+    "galaxy-fit3": 105000,
+    "mi-band-10-pro": 94800,
+    "anker-motion300": 85000,
+    "ikea-valevag": 329000,
+    "hamilton-khaki": 1170000,
+    "nike-vaporfly4": 309000
   },
   "2026-12-20": {
     "lg-b182w13": 315000,
@@ -224,6 +279,17 @@
     "mi-band-9-pro": 84800,
     "poco-m8": 369900,
     "poco-x8-pro": 669000,
-    "hurom-h310": 230000
+    "hurom-h310": 230000,
+    "s26-plus": 1563200,
+    "a37": 598400,
+    "galaxy-fit3": 89500,
+    "anker-motion300": 89000,
+    "at-sb727": 139000,
+    "lg-b243w32": 525000,
+    "lg-b103w14": 200000,
+    "ikea-abygda": 279000,
+    "tissot-gentleman": 1410000,
+    "hamilton-khaki": 1310000,
+    "nike-vaporfly4": 268800
   }
 }

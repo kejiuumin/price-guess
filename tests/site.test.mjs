@@ -34,3 +34,14 @@ test('API가 오류를 내면 세 번 해 보고, 지난 자료를 지키고, �
   assert.equal(JSON.parse(readFileSync(file, 'utf8')).ok, false);
   assert.equal(readFileSync(join(root, 'data/ai-prices.json'), 'utf8'), before);
 });
+test('하던 게임: 저장한 판을 이어 하고, 깨진 기록은 없는 것으로 본다', async () => {
+  const { readGame, saveGame, dropGame } = await import('../src/store.js');
+  const box = new Map(), old = globalThis.sessionStorage;
+  Object.defineProperty(globalThis, 'sessionStorage', { configurable: true, value: { getItem: (k) => box.get(k) ?? null, setItem: (k, v) => box.set(k, v), removeItem: (k) => box.delete(k) } });
+  try {
+    const g = { mode: 'all', day: '2026-12-26', ids: ['a', 'b'], round: 1, results: [[1000, 'win']], done: false };
+    saveGame(g); assert.deepEqual(readGame(), g);
+    for (const bad of [{ round: 9 }, { results: [[1000, '<img>']] }, { results: [['x', 'win']] }, { ids: 'ab' }, { done: true }]) { saveGame({ ...g, ...bad }); assert.equal(readGame(), null, JSON.stringify(bad)); }
+    saveGame(g); dropGame(); assert.equal(readGame(), null);
+  } finally { Object.defineProperty(globalThis, 'sessionStorage', { configurable: true, value: old }); }
+});

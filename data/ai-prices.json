@@ -83,36 +83,6 @@
       ],
       "week": "2026-12-20"
     },
-    "sony-xm6": {
-      "price": 425000,
-      "ais": [
-        {
-          "ai": "Claude Haiku 5.5",
-          "price": 425000
-        }
-      ],
-      "said": [
-        {
-          "ai": "Claude Haiku 5.5",
-          "price": 425000,
-          "quote": "1. 최고 성능: 소니 WF-1000XM6 (약 42만 원대) 노이즈캔슬링만 놓으면 소니 WF-1000XM6가 새 기준이다라는 평가가 많습니다. 이전 모델인 XM5가 31만 원대로 내려왔다는 점도 참고하세요.",
-          "question": "노이즈캔슬링 잘 되는 무선 이어폰 뭐야?",
-          "slug": "electronics-audio-best-general-3",
-          "category": "products-electronics-audio",
-          "measuredAt": "2026-12-12"
-        },
-        {
-          "ai": "Claude Haiku 5.5",
-          "price": 425000,
-          "quote": "- 소니 WF-1000XM6: 노이즈 캔슬링 성능 면에서 현재 기준으로 꼽히며, 42만 원대 수준으로 소개되어 있습니다. 노이즈캔슬링만 놓고 보면 소니 WF-1000XM6가 새 기준이다. 42만 원대.",
-          "question": "무선 이어폰 추천해 줘",
-          "slug": "electronics-audio-best-general",
-          "category": "products-electronics-audio",
-          "measuredAt": "2026-12-12"
-        }
-      ],
-      "week": "2026-12-13"
-    },
     "buds4-pro": {
       "price": 300000,
       "ais": [
@@ -257,48 +227,6 @@
       ],
       "week": "2026-12-20"
     },
-    "ikea-vesteroy": {
-      "price": 259000,
-      "ais": [
-        {
-          "ai": "GPT-6 Luna",
-          "price": 259000
-        }
-      ],
-      "said": [
-        {
-          "ai": "GPT-6 Luna",
-          "price": 259000,
-          "quote": "- 단단한 스프링형: 베스테뢰위 — 약 25만 9천 원",
-          "question": "가성비 좋은 매트리스는?",
-          "slug": "affordable-mattresses-ko",
-          "category": "products-home-mattresses",
-          "measuredAt": "2026-11-21"
-        }
-      ],
-      "week": "2026-11-22"
-    },
-    "apple-watch-se3": {
-      "price": 369000,
-      "ais": [
-        {
-          "ai": "GPT-6 Luna",
-          "price": 369000
-        }
-      ],
-      "said": [
-        {
-          "ai": "GPT-6 Luna",
-          "price": 369000,
-          "quote": "- 아이폰: Apple Watch SE 3 — 기본 기능 위주로 쓰기 좋고, 36만 9천 원부터예요. 건강 기능과 디스플레이를 더 원하면 Series 12(59만 9천 원부터)를 보세요. 애플워치는 아이폰이 필요해요.",
-          "question": "스마트워치 추천해 줘",
-          "slug": "electronics-wearables-best-general",
-          "category": "products-electronics-wearables",
-          "measuredAt": "2026-10-25"
-        }
-      ],
-      "week": "2026-10-25"
-    },
     "mi-band-11": {
       "price": 69800,
       "ais": [
@@ -409,27 +337,6 @@
       ],
       "week": "2026-12-20"
     },
-    "canon-r50": {
-      "price": 998700,
-      "ais": [
-        {
-          "ai": "Naver AI Tab",
-          "price": 998700
-        }
-      ],
-      "said": [
-        {
-          "ai": "Naver AI Tab",
-          "price": 998700,
-          "quote": "| 캐논 EOS R50 | APS-C | 얼굴·동물·조류 인식 자동 초점 | 998,700원 |",
-          "question": "취미로 찍기 좋은 미러리스 카메라 추천해 줘",
-          "slug": "electronics-cameras-best-general",
-          "category": "products-electronics-cameras",
-          "measuredAt": "2026-12-12"
-        }
-      ],
-      "week": "2026-12-13"
-    },
     "dji-mini5pro": {
       "price": 1030000,
       "ais": [
@@ -492,69 +399,6 @@
         }
       ],
       "week": "2026-12-20"
-    },
-    "hurom-h410": {
-      "price": 450000,
-      "ais": [
-        {
-          "ai": "Claude Haiku 5.5",
-          "price": 450000
-        }
-      ],
-      "said": [
-        {
-          "ai": "Claude Haiku 5.5",
-          "price": 450000,
-          "quote": "- 휴롬 H410: 가격은 40만 원대(검색 결과 기준 약 40만~41만 원)입니다. 미세 필터망을 없앤 '멀티 스크루' 시스템을 적용해 흐르는 물에 2분 만에 세척을 끝낼 수 있다는 점이 강점으로 꼽힙니다. 한 리뷰는 매일 주스를 마시는 분이라면 이걸로 가라고 추천했습니다.",
-          "question": "착즙기 추천해 줘",
-          "slug": "home-appliances-small-best-juicer",
-          "category": "products-home-appliances-small",
-          "measuredAt": "2026-12-12"
-        }
-      ],
-      "week": "2026-12-13"
-    },
-    "sidiz-t50": {
-      "price": 450000,
-      "ais": [
-        {
-          "ai": "GPT-6 Luna",
-          "price": 450000
-        }
-      ],
-      "said": [
-        {
-          "ai": "GPT-6 Luna",
-          "price": 450000,
-          "quote": "| 시디즈 T50 2세대 | 허리·팔걸이·좌판을 세밀하게 맞추고 싶은 경우 | 대략 40만 원대 |",
-          "question": "허리에 좋은 사무용 의자 추천해 줘",
-          "slug": "home-furniture-best-office-chair",
-          "category": "products-home-furniture",
-          "measuredAt": "2026-11-14"
-        }
-      ],
-      "week": "2026-11-15"
-    },
-    "helinox-one": {
-      "price": 125000,
-      "ais": [
-        {
-          "ai": "Claude Haiku 5.5",
-          "price": 125000
-        }
-      ],
-      "said": [
-        {
-          "ai": "Claude Haiku 5.5",
-          "price": 125000,
-          "quote": "- 헬리녹스 체어원: 무게 890g으로 백패킹에 맞춘 제품이고, 가격은 12만 원대입니다. 다만 가격 부담이 있다는 평이 많습니다.",
-          "question": "가볍고 튼튼한 캠핑 의자 추천해 줘",
-          "slug": "sports-camping-best-general-2",
-          "category": "products-sports-camping",
-          "measuredAt": "2026-11-21"
-        }
-      ],
-      "week": "2026-11-22"
     },
     "tissot-prx": {
       "price": 1170000,
@@ -619,48 +463,6 @@
       ],
       "week": "2026-12-20"
     },
-    "airpods-5": {
-      "price": 199000,
-      "ais": [
-        {
-          "ai": "Naver AI Tab",
-          "price": 198990
-        }
-      ],
-      "said": [
-        {
-          "ai": "Naver AI Tab",
-          "price": 198990,
-          "quote": "| Apple 에어팟 5세대 | 198,990원 | 액티브 노이즈 캔슬링, H2 칩셋, 적응형 EQ | 4시간 | IP57 |",
-          "question": "노이즈캔슬링 잘 되는 무선 이어폰 뭐야?",
-          "slug": "electronics-audio-best-general-3",
-          "category": "products-electronics-audio",
-          "measuredAt": "2026-11-28"
-        }
-      ],
-      "week": "2026-11-29"
-    },
-    "airpods-max-2": {
-      "price": 850000,
-      "ais": [
-        {
-          "ai": "Naver AI Briefing",
-          "price": 850000
-        }
-      ],
-      "said": [
-        {
-          "ai": "Naver AI Briefing",
-          "price": 850000,
-          "quote": "| 에어팟 맥스 2 | 애플 기기 간 자동 전환에 최적화 | 최대 20시간 재생, 가장 무거운 편 | 80만원대 |",
-          "question": "가장 좋은 노이즈 캔슬링 헤드폰은?",
-          "slug": "noise-cancelling-headphones-available-ko",
-          "category": "products-electronics-audio",
-          "measuredAt": "2026-11-28"
-        }
-      ],
-      "week": "2026-11-29"
-    },
     "iphone-duo": {
       "price": 3553400,
       "ais": [
@@ -702,27 +504,6 @@
         }
       ],
       "week": "2026-12-20"
-    },
-    "iphone-17": {
-      "price": 1450000,
-      "ais": [
-        {
-          "ai": "Naver AI Tab",
-          "price": 1450000
-        }
-      ],
-      "said": [
-        {
-          "ai": "Naver AI Tab",
-          "price": 1450000,
-          "quote": "| 아이폰 17 | 256GB 시작, 145만원 | 애플 기기를 선호하지만 최신 프로 모델은 부담스러운 경우 |",
-          "question": "현재 가장 좋은 스마트폰은?",
-          "slug": "smartphones-available-today-ko",
-          "category": "products-electronics-phones",
-          "measuredAt": "2026-11-28"
-        }
-      ],
-      "week": "2026-11-29"
     },
     "dji-neo2": {
       "price": 731000,
@@ -796,6 +577,726 @@
       ],
       "week": "2026-12-20"
     },
+    "jbl-charge6": {
+      "price": 249000,
+      "ais": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 249000
+        }
+      ],
+      "said": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 249000,
+          "quote": "- 더 큰 소리와 긴 재생 시간 — JBL Charge 6 (24만 9천 원): Flip 7보다 크고 묵직하지만, 최대 24시간 재생과 보조배터리 기능이 있어 캠핑이나 여러 명이 함께 들을 때 유리해요.",
+          "question": "휴대용 블루투스 스피커 추천해 줘",
+          "slug": "electronics-speakers-best-general",
+          "category": "products-electronics-speakers",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "bose-qce": {
+      "price": 340000,
+      "ais": [
+        {
+          "ai": "Naver AI Briefing",
+          "price": 340000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Briefing",
+          "price": 340000,
+          "quote": "| 4티어 | 보스 QC 울트라 이어버드 2세대 | 독보적인 저음역대 소음 차단 능력, CustomTune ANC | 32만 ~ 36만 원대 |",
+          "question": "노이즈캔슬링 잘 되는 무선 이어폰 뭐야?",
+          "slug": "electronics-audio-best-general-3",
+          "category": "products-electronics-audio",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "anker-liberty5pro": {
+      "price": 170000,
+      "ais": [
+        {
+          "ai": "Claude Haiku 5.5",
+          "price": 170000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Claude Haiku 5.5",
+          "price": 170000,
+          "quote": "- Anker Soundcore Liberty 5 Pro: 약 17만 원 전후 가격에 비싼 제품에 필적하는 ANC 성능을 낸다는 평가입니다.",
+          "question": "노이즈캔슬링 잘 되는 무선 이어폰 뭐야?",
+          "slug": "electronics-audio-best-general-3",
+          "category": "products-electronics-audio",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "anker-select4go": {
+      "price": 25000,
+      "ais": [
+        {
+          "ai": "Naver AI Briefing",
+          "price": 25000
+        },
+        {
+          "ai": "Naver AI Tab",
+          "price": 25000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Briefing",
+          "price": 25000,
+          "quote": "| 앤커 사운드코어 셀렉트4 Go | 가성비 좋은 미니 스피커, 2만 원대 | 가볍게 사용하거나 책상 위 용도 |",
+          "question": "휴대용 블루투스 스피커 추천해 줘",
+          "slug": "electronics-speakers-best-general",
+          "category": "products-electronics-speakers",
+          "measuredAt": "2026-12-19"
+        },
+        {
+          "ai": "Naver AI Tab",
+          "price": 25000,
+          "quote": "가격 대비 음질을 고려하면 앤커 사운드코어 셀렉트4 Go는 2만 원대에 5W 출력을 갖춘 휴대용 스피커로, 저렴한 가격에 방수 기능도 갖췄어요. 에디파이어 M60은 14만 원대에 66W 출력을 갖춘 탁상용 스피커로, 스테레오 음향과 음향 보정 기능을 지원합니다. [1, 2]",
+          "question": "가격 대비 음질이 좋은 스피커는?",
+          "slug": "speakers-offer-sound-price-ko",
+          "category": "products-electronics-speakers",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "anker-soundcore2": {
+      "price": 41900,
+      "ais": [
+        {
+          "ai": "Naver AI Briefing",
+          "price": 41900
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Briefing",
+          "price": 41900,
+          "quote": "* 욕실이나 작은 방에서 사용하기 좋은 미니 스피커로는 앤커 사운드코어2 A3105가 41,900원대의 가격으로 가성비가 좋고 방수 기능이 있습니다.[8]",
+          "question": "가격 대비 음질이 좋은 스피커는?",
+          "slug": "speakers-offer-sound-price-ko",
+          "category": "products-electronics-speakers",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "at-lp70xbt": {
+      "price": 389000,
+      "ais": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 389000
+        }
+      ],
+      "said": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 389000,
+          "quote": "- 40만 원 안팎 — AT-LP70XBT: 조금 더 투자해 오래 쓸 만한 입문기로 추천. 공식 판매가는 38만 9천 원입니다.",
+          "question": "입문용 턴테이블 추천해 줘",
+          "slug": "electronics-speakers-best-general-2",
+          "category": "products-electronics-speakers",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "mi-band-11-active": {
+      "price": 35000,
+      "ais": [
+        {
+          "ai": "Claude Haiku 5.5",
+          "price": 35000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Claude Haiku 5.5",
+          "price": 35000,
+          "quote": "- 샤오미 스마트 미밴드 11 액티브: 3만 원대 로켓배송 실속형 미밴드로 소개되며, 가벼운 착용감과 밤샘 수면 모니터링이 장점입니다.",
+          "question": "가성비 좋은 스마트밴드 추천해 줘",
+          "slug": "electronics-wearables-best-general-4",
+          "category": "products-electronics-wearables",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "mi-band-9-pro": {
+      "price": 84800,
+      "ais": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 84800
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 84800,
+          "quote": "| 샤오미 스마트 밴드 9 프로 | 84,800원 | 내장 GPS, 심박수·수면 측정 |",
+          "question": "가성비 좋은 스마트밴드 추천해 줘",
+          "slug": "electronics-wearables-best-general-4",
+          "category": "products-electronics-wearables",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "poco-m8": {
+      "price": 369900,
+      "ais": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 369900
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 369900,
+          "quote": "| 포코 M8 5G | 6.78인치 | 256GB | 8GB | 369,900원 |",
+          "question": "가성비 좋은 스마트폰 추천해 줘",
+          "slug": "electronics-phones-best-general-2",
+          "category": "products-electronics-phones",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "poco-x8-pro": {
+      "price": 669000,
+      "ais": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 669000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 669000,
+          "quote": "| 포코 X8 프로 | 6.6인치 | 256GB | 12GB | 669,000원 |",
+          "question": "가성비 좋은 스마트폰 추천해 줘",
+          "slug": "electronics-phones-best-general-2",
+          "category": "products-electronics-phones",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "hurom-h310": {
+      "price": 230000,
+      "ais": [
+        {
+          "ai": "Gemini 3.5 Flash-Lite",
+          "price": 230000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Gemini 3.5 Flash-Lite",
+          "price": 230000,
+          "quote": "* 추천 모델: 휴롬 P310 또는 H310 (슬림형) (가격대: 20만~26만 원대)",
+          "question": "착즙기 추천해 줘",
+          "slug": "home-appliances-small-best-juicer",
+          "category": "products-home-appliances-small",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "s26-plus": {
+      "price": 1563200,
+      "ais": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 1563240
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 1563240,
+          "quote": "| 갤럭시 S26 플러스 | 6.67인치 | 190g | 256GB | 1,563,240원 |",
+          "question": "현재 가장 좋은 스마트폰은?",
+          "slug": "smartphones-available-today-ko",
+          "category": "products-electronics-phones",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "a37": {
+      "price": 598400,
+      "ais": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 598400
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 598400,
+          "quote": "| 갤럭시 A37 | 6.7인치 | 128GB | 6GB | 598,400원 |",
+          "question": "가성비 좋은 스마트폰 추천해 줘",
+          "slug": "electronics-phones-best-general-2",
+          "category": "products-electronics-phones",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "galaxy-fit3": {
+      "price": 89500,
+      "ais": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 89000
+        },
+        {
+          "ai": "Naver AI Tab",
+          "price": 90000
+        }
+      ],
+      "said": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 89000,
+          "quote": "- 갤럭시폰 사용자: 갤럭시 핏3 — 기준가 89,000원, 최대 13일 배터리와 삼성 헬스 연동이 장점이에요. 다만 갤럭시 스마트폰이 필요하고, 아이폰과는 호환되지 않습니다.",
+          "question": "가성비 좋은 스마트밴드 추천해 줘",
+          "slug": "electronics-wearables-best-general-4",
+          "category": "products-electronics-wearables",
+          "measuredAt": "2026-12-19"
+        },
+        {
+          "ai": "Naver AI Tab",
+          "price": 90000,
+          "quote": "| 삼성 갤럭시 핏3 | 90,000원 | 낙상 감지, SOS 안심 서비스, 문자 확인 |",
+          "question": "가성비 좋은 스마트밴드 추천해 줘",
+          "slug": "electronics-wearables-best-general-4",
+          "category": "products-electronics-wearables",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "anker-motion300": {
+      "price": 89000,
+      "ais": [
+        {
+          "ai": "Naver AI Briefing",
+          "price": 89000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Briefing",
+          "price": 89000,
+          "quote": "| 앤커 모션 300 | 10만 원 이하 고음질 가성비 | 약 89,000원 ~ 99,000원 |",
+          "question": "가격 대비 음질이 좋은 스피커는?",
+          "slug": "speakers-offer-sound-price-ko",
+          "category": "products-electronics-speakers",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "at-sb727": {
+      "price": 139000,
+      "ais": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 139000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 139000,
+          "quote": "| 오디오테크니카 AT-SB727 | 스피커 내장, 충전식, USB 단자 | 139,000원 |",
+          "question": "입문용 턴테이블 추천해 줘",
+          "slug": "electronics-speakers-best-general-2",
+          "category": "products-electronics-speakers",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "lg-b243w32": {
+      "price": 525000,
+      "ais": [
+        {
+          "ai": "Google AI Overviews",
+          "price": 525000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Google AI Overviews",
+          "price": 525000,
+          "quote": "대기업 넉넉 | LG전자 B243W32 | 241L · 2도어 | 48만~57만 원 | 인버터·도어쿨링, 큰 편인 높이",
+          "question": "1인 가구용 소형 냉장고 추천해 줘",
+          "slug": "home-appliances-major-best-refrigerator",
+          "category": "products-home-appliances-major",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "lg-b103w14": {
+      "price": 200000,
+      "ais": [
+        {
+          "ai": "Google AI Overviews",
+          "price": 200000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Google AI Overviews",
+          "price": 200000,
+          "quote": "미니 1도어 | LG전자 B103W14 | 90L · 1도어 | 18만~22만 원 | 초소형 원룸, 간이냉동 위주",
+          "question": "1인 가구용 소형 냉장고 추천해 줘",
+          "slug": "home-appliances-major-best-refrigerator",
+          "category": "products-home-appliances-major",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "ikea-abygda": {
+      "price": 279000,
+      "ais": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 279000
+        }
+      ],
+      "said": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 279000,
+          "quote": "- 폼 매트리스 선호: 이케아 오뷔그다(ÅBYGDA) — 퀸 150×200cm 기준 279,000원, 단단한 타입입니다.",
+          "question": "가성비 좋은 매트리스는?",
+          "slug": "affordable-mattresses-ko",
+          "category": "products-home-mattresses",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "tissot-gentleman": {
+      "price": 1410000,
+      "ais": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 1410000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 1410000,
+          "quote": "| 티쏘 젠틀맨 파워매틱 80 실리시움 | 지름 40mm, 두께 11.5mm | 100m | 80시간 | 1,300,000 ~ 1,410,000원 |",
+          "question": "입문용 오토매틱 시계 브랜드 추천해 줘",
+          "slug": "fashion-watches-best-automatic-watches",
+          "category": "products-fashion-watches",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "hamilton-khaki": {
+      "price": 1310000,
+      "ais": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 1310000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 1310000,
+          "quote": "| 해밀턴 카키 필드 오토 38mm | 지름 38mm, 두께 11mm | 100m | 80시간 | 1,310,000원 |",
+          "question": "입문용 오토매틱 시계 브랜드 추천해 줘",
+          "slug": "fashion-watches-best-automatic-watches",
+          "category": "products-fashion-watches",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "nike-vaporfly4": {
+      "price": 268800,
+      "ais": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 228660
+        },
+        {
+          "ai": "Naver AI Briefing",
+          "price": 309000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 228660,
+          "quote": "| 나이키 베이퍼플라이 4 | 228,660원 | 충격 흡수, 경량, 속건 |",
+          "question": "마라톤 대회용 카본 러닝화 추천해 줘",
+          "slug": "sports-running-best-general-2",
+          "category": "products-sports-running",
+          "measuredAt": "2026-12-19"
+        },
+        {
+          "ai": "Naver AI Briefing",
+          "price": 309000,
+          "quote": "| 나이키 베이퍼플라이 4 | 가볍고 날렵하며 빠른 주행감, 10km/하프 레이스 적합 | 10km, 하프 레이스 기록 단축 목표 러너 | 약 309,000원 |",
+          "question": "마라톤 대회용 카본 러닝화 추천해 줘",
+          "slug": "sports-running-best-general-2",
+          "category": "products-sports-running",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "sony-xm6": {
+      "price": 425000,
+      "ais": [
+        {
+          "ai": "Claude Haiku 5.5",
+          "price": 425000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Claude Haiku 5.5",
+          "price": 425000,
+          "quote": "1. 최고 성능: 소니 WF-1000XM6 (약 42만 원대) 노이즈캔슬링만 놓으면 소니 WF-1000XM6가 새 기준이다라는 평가가 많습니다. 이전 모델인 XM5가 31만 원대로 내려왔다는 점도 참고하세요.",
+          "question": "노이즈캔슬링 잘 되는 무선 이어폰 뭐야?",
+          "slug": "electronics-audio-best-general-3",
+          "category": "products-electronics-audio",
+          "measuredAt": "2026-12-12"
+        },
+        {
+          "ai": "Claude Haiku 5.5",
+          "price": 425000,
+          "quote": "- 소니 WF-1000XM6: 노이즈 캔슬링 성능 면에서 현재 기준으로 꼽히며, 42만 원대 수준으로 소개되어 있습니다. 노이즈캔슬링만 놓고 보면 소니 WF-1000XM6가 새 기준이다. 42만 원대.",
+          "question": "무선 이어폰 추천해 줘",
+          "slug": "electronics-audio-best-general",
+          "category": "products-electronics-audio",
+          "measuredAt": "2026-12-12"
+        }
+      ],
+      "week": "2026-12-13"
+    },
+    "ikea-vesteroy": {
+      "price": 259000,
+      "ais": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 259000
+        }
+      ],
+      "said": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 259000,
+          "quote": "- 단단한 스프링형: 베스테뢰위 — 약 25만 9천 원",
+          "question": "가성비 좋은 매트리스는?",
+          "slug": "affordable-mattresses-ko",
+          "category": "products-home-mattresses",
+          "measuredAt": "2026-11-21"
+        }
+      ],
+      "week": "2026-11-22"
+    },
+    "apple-watch-se3": {
+      "price": 369000,
+      "ais": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 369000
+        }
+      ],
+      "said": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 369000,
+          "quote": "- 아이폰: Apple Watch SE 3 — 기본 기능 위주로 쓰기 좋고, 36만 9천 원부터예요. 건강 기능과 디스플레이를 더 원하면 Series 12(59만 9천 원부터)를 보세요. 애플워치는 아이폰이 필요해요.",
+          "question": "스마트워치 추천해 줘",
+          "slug": "electronics-wearables-best-general",
+          "category": "products-electronics-wearables",
+          "measuredAt": "2026-10-25"
+        }
+      ],
+      "week": "2026-10-25"
+    },
+    "canon-r50": {
+      "price": 998700,
+      "ais": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 998700
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 998700,
+          "quote": "| 캐논 EOS R50 | APS-C | 얼굴·동물·조류 인식 자동 초점 | 998,700원 |",
+          "question": "취미로 찍기 좋은 미러리스 카메라 추천해 줘",
+          "slug": "electronics-cameras-best-general",
+          "category": "products-electronics-cameras",
+          "measuredAt": "2026-12-12"
+        }
+      ],
+      "week": "2026-12-13"
+    },
+    "hurom-h410": {
+      "price": 450000,
+      "ais": [
+        {
+          "ai": "Claude Haiku 5.5",
+          "price": 450000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Claude Haiku 5.5",
+          "price": 450000,
+          "quote": "- 휴롬 H410: 가격은 40만 원대(검색 결과 기준 약 40만~41만 원)입니다. 미세 필터망을 없앤 '멀티 스크루' 시스템을 적용해 흐르는 물에 2분 만에 세척을 끝낼 수 있다는 점이 강점으로 꼽힙니다. 한 리뷰는 매일 주스를 마시는 분이라면 이걸로 가라고 추천했습니다.",
+          "question": "착즙기 추천해 줘",
+          "slug": "home-appliances-small-best-juicer",
+          "category": "products-home-appliances-small",
+          "measuredAt": "2026-12-12"
+        }
+      ],
+      "week": "2026-12-13"
+    },
+    "sidiz-t50": {
+      "price": 450000,
+      "ais": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 450000
+        }
+      ],
+      "said": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 450000,
+          "quote": "| 시디즈 T50 2세대 | 허리·팔걸이·좌판을 세밀하게 맞추고 싶은 경우 | 대략 40만 원대 |",
+          "question": "허리에 좋은 사무용 의자 추천해 줘",
+          "slug": "home-furniture-best-office-chair",
+          "category": "products-home-furniture",
+          "measuredAt": "2026-11-14"
+        }
+      ],
+      "week": "2026-11-15"
+    },
+    "helinox-one": {
+      "price": 125000,
+      "ais": [
+        {
+          "ai": "Claude Haiku 5.5",
+          "price": 125000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Claude Haiku 5.5",
+          "price": 125000,
+          "quote": "- 헬리녹스 체어원: 무게 890g으로 백패킹에 맞춘 제품이고, 가격은 12만 원대입니다. 다만 가격 부담이 있다는 평이 많습니다.",
+          "question": "가볍고 튼튼한 캠핑 의자 추천해 줘",
+          "slug": "sports-camping-best-general-2",
+          "category": "products-sports-camping",
+          "measuredAt": "2026-11-21"
+        }
+      ],
+      "week": "2026-11-22"
+    },
+    "airpods-5": {
+      "price": 199000,
+      "ais": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 198990
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 198990,
+          "quote": "| Apple 에어팟 5세대 | 198,990원 | 액티브 노이즈 캔슬링, H2 칩셋, 적응형 EQ | 4시간 | IP57 |",
+          "question": "노이즈캔슬링 잘 되는 무선 이어폰 뭐야?",
+          "slug": "electronics-audio-best-general-3",
+          "category": "products-electronics-audio",
+          "measuredAt": "2026-11-28"
+        }
+      ],
+      "week": "2026-11-29"
+    },
+    "airpods-max-2": {
+      "price": 850000,
+      "ais": [
+        {
+          "ai": "Naver AI Briefing",
+          "price": 850000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Briefing",
+          "price": 850000,
+          "quote": "| 에어팟 맥스 2 | 애플 기기 간 자동 전환에 최적화 | 최대 20시간 재생, 가장 무거운 편 | 80만원대 |",
+          "question": "가장 좋은 노이즈 캔슬링 헤드폰은?",
+          "slug": "noise-cancelling-headphones-available-ko",
+          "category": "products-electronics-audio",
+          "measuredAt": "2026-11-28"
+        }
+      ],
+      "week": "2026-11-29"
+    },
+    "iphone-17": {
+      "price": 1450000,
+      "ais": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 1450000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 1450000,
+          "quote": "| 아이폰 17 | 256GB 시작, 145만원 | 애플 기기를 선호하지만 최신 프로 모델은 부담스러운 경우 |",
+          "question": "현재 가장 좋은 스마트폰은?",
+          "slug": "smartphones-available-today-ko",
+          "category": "products-electronics-phones",
+          "measuredAt": "2026-11-28"
+        }
+      ],
+      "week": "2026-11-29"
+    },
     "dji-lito1": {
       "price": 421000,
       "ais": [
@@ -859,27 +1360,6 @@
       ],
       "week": "2026-11-29"
     },
-    "jbl-charge6": {
-      "price": 249000,
-      "ais": [
-        {
-          "ai": "GPT-6 Luna",
-          "price": 249000
-        }
-      ],
-      "said": [
-        {
-          "ai": "GPT-6 Luna",
-          "price": 249000,
-          "quote": "- 더 큰 소리와 긴 재생 시간 — JBL Charge 6 (24만 9천 원): Flip 7보다 크고 묵직하지만, 최대 24시간 재생과 보조배터리 기능이 있어 캠핑이나 여러 명이 함께 들을 때 유리해요.",
-          "question": "휴대용 블루투스 스피커 추천해 줘",
-          "slug": "electronics-speakers-best-general",
-          "category": "products-electronics-speakers",
-          "measuredAt": "2026-12-19"
-        }
-      ],
-      "week": "2026-12-20"
-    },
     "jbl-clip5": {
       "price": 69900,
       "ais": [
@@ -921,27 +1401,6 @@
         }
       ],
       "week": "2026-11-29"
-    },
-    "bose-qce": {
-      "price": 340000,
-      "ais": [
-        {
-          "ai": "Naver AI Briefing",
-          "price": 340000
-        }
-      ],
-      "said": [
-        {
-          "ai": "Naver AI Briefing",
-          "price": 340000,
-          "quote": "| 4티어 | 보스 QC 울트라 이어버드 2세대 | 독보적인 저음역대 소음 차단 능력, CustomTune ANC | 32만 ~ 36만 원대 |",
-          "question": "노이즈캔슬링 잘 되는 무선 이어폰 뭐야?",
-          "slug": "electronics-audio-best-general-3",
-          "category": "products-electronics-audio",
-          "measuredAt": "2026-12-19"
-        }
-      ],
-      "week": "2026-12-20"
     },
     "bose-qch": {
       "price": 504300,
@@ -1031,27 +1490,6 @@
         }
       ],
       "week": "2026-12-13"
-    },
-    "anker-liberty5pro": {
-      "price": 170000,
-      "ais": [
-        {
-          "ai": "Claude Haiku 5.5",
-          "price": 170000
-        }
-      ],
-      "said": [
-        {
-          "ai": "Claude Haiku 5.5",
-          "price": 170000,
-          "quote": "- Anker Soundcore Liberty 5 Pro: 약 17만 원 전후 가격에 비싼 제품에 필적하는 ANC 성능을 낸다는 평가입니다.",
-          "question": "노이즈캔슬링 잘 되는 무선 이어폰 뭐야?",
-          "slug": "electronics-audio-best-general-3",
-          "category": "products-electronics-audio",
-          "measuredAt": "2026-12-19"
-        }
-      ],
-      "week": "2026-12-20"
     },
     "anker-liberty4pro": {
       "price": 109900,
@@ -1201,61 +1639,6 @@
       ],
       "week": "2026-11-08"
     },
-    "anker-select4go": {
-      "price": 25000,
-      "ais": [
-        {
-          "ai": "Naver AI Briefing",
-          "price": 25000
-        },
-        {
-          "ai": "Naver AI Tab",
-          "price": 25000
-        }
-      ],
-      "said": [
-        {
-          "ai": "Naver AI Briefing",
-          "price": 25000,
-          "quote": "| 앤커 사운드코어 셀렉트4 Go | 가성비 좋은 미니 스피커, 2만 원대 | 가볍게 사용하거나 책상 위 용도 |",
-          "question": "휴대용 블루투스 스피커 추천해 줘",
-          "slug": "electronics-speakers-best-general",
-          "category": "products-electronics-speakers",
-          "measuredAt": "2026-12-19"
-        },
-        {
-          "ai": "Naver AI Tab",
-          "price": 25000,
-          "quote": "가격 대비 음질을 고려하면 앤커 사운드코어 셀렉트4 Go는 2만 원대에 5W 출력을 갖춘 휴대용 스피커로, 저렴한 가격에 방수 기능도 갖췄어요. 에디파이어 M60은 14만 원대에 66W 출력을 갖춘 탁상용 스피커로, 스테레오 음향과 음향 보정 기능을 지원합니다. [1, 2]",
-          "question": "가격 대비 음질이 좋은 스피커는?",
-          "slug": "speakers-offer-sound-price-ko",
-          "category": "products-electronics-speakers",
-          "measuredAt": "2026-12-19"
-        }
-      ],
-      "week": "2026-12-20"
-    },
-    "anker-soundcore2": {
-      "price": 41900,
-      "ais": [
-        {
-          "ai": "Naver AI Briefing",
-          "price": 41900
-        }
-      ],
-      "said": [
-        {
-          "ai": "Naver AI Briefing",
-          "price": 41900,
-          "quote": "*   욕실이나 작은 방에서 사용하기 좋은 미니 스피커로는 앤커 사운드코어2 A3105가 41,900원대의 가격으로 가성비가 좋고 방수 기능이 있습니다.[8]",
-          "question": "가격 대비 음질이 좋은 스피커는?",
-          "slug": "speakers-offer-sound-price-ko",
-          "category": "products-electronics-speakers",
-          "measuredAt": "2026-12-19"
-        }
-      ],
-      "week": "2026-12-20"
-    },
     "at-lp60x": {
       "price": 150000,
       "ais": [
@@ -1276,111 +1659,6 @@
         }
       ],
       "week": "2026-12-13"
-    },
-    "at-lp70xbt": {
-      "price": 389000,
-      "ais": [
-        {
-          "ai": "GPT-6 Luna",
-          "price": 389000
-        }
-      ],
-      "said": [
-        {
-          "ai": "GPT-6 Luna",
-          "price": 389000,
-          "quote": "- 40만 원 안팎 — AT-LP70XBT: 조금 더 투자해 오래 쓸 만한 입문기로 추천. 공식 판매가는 38만 9천 원입니다.",
-          "question": "입문용 턴테이블 추천해 줘",
-          "slug": "electronics-speakers-best-general-2",
-          "category": "products-electronics-speakers",
-          "measuredAt": "2026-12-19"
-        }
-      ],
-      "week": "2026-12-20"
-    },
-    "mi-band-11-active": {
-      "price": 35000,
-      "ais": [
-        {
-          "ai": "Claude Haiku 5.5",
-          "price": 35000
-        }
-      ],
-      "said": [
-        {
-          "ai": "Claude Haiku 5.5",
-          "price": 35000,
-          "quote": "- 샤오미 스마트 미밴드 11 액티브: 3만 원대 로켓배송 실속형 미밴드로 소개되며, 가벼운 착용감과 밤샘 수면 모니터링이 장점입니다.",
-          "question": "가성비 좋은 스마트밴드 추천해 줘",
-          "slug": "electronics-wearables-best-general-4",
-          "category": "products-electronics-wearables",
-          "measuredAt": "2026-12-19"
-        }
-      ],
-      "week": "2026-12-20"
-    },
-    "mi-band-9-pro": {
-      "price": 84800,
-      "ais": [
-        {
-          "ai": "Naver AI Tab",
-          "price": 84800
-        }
-      ],
-      "said": [
-        {
-          "ai": "Naver AI Tab",
-          "price": 84800,
-          "quote": "| 샤오미 스마트 밴드 9 프로 | 84,800원 | 내장 GPS, 심박수·수면 측정 |",
-          "question": "가성비 좋은 스마트밴드 추천해 줘",
-          "slug": "electronics-wearables-best-general-4",
-          "category": "products-electronics-wearables",
-          "measuredAt": "2026-12-19"
-        }
-      ],
-      "week": "2026-12-20"
-    },
-    "poco-m8": {
-      "price": 369900,
-      "ais": [
-        {
-          "ai": "Naver AI Tab",
-          "price": 369900
-        }
-      ],
-      "said": [
-        {
-          "ai": "Naver AI Tab",
-          "price": 369900,
-          "quote": "| 포코 M8 5G | 6.78인치 | 256GB | 8GB | 369,900원 |",
-          "question": "가성비 좋은 스마트폰 추천해 줘",
-          "slug": "electronics-phones-best-general-2",
-          "category": "products-electronics-phones",
-          "measuredAt": "2026-12-19"
-        }
-      ],
-      "week": "2026-12-20"
-    },
-    "poco-x8-pro": {
-      "price": 669000,
-      "ais": [
-        {
-          "ai": "Naver AI Tab",
-          "price": 669000
-        }
-      ],
-      "said": [
-        {
-          "ai": "Naver AI Tab",
-          "price": 669000,
-          "quote": "| 포코 X8 프로 | 6.6인치 | 256GB | 12GB | 669,000원 |",
-          "question": "가성비 좋은 스마트폰 추천해 줘",
-          "slug": "electronics-phones-best-general-2",
-          "category": "products-electronics-phones",
-          "measuredAt": "2026-12-19"
-        }
-      ],
-      "week": "2026-12-20"
     },
     "redmi-pad2-pro": {
       "price": 449800,
@@ -1445,27 +1723,6 @@
       ],
       "week": "2026-12-13"
     },
-    "hurom-h310": {
-      "price": 230000,
-      "ais": [
-        {
-          "ai": "Gemini 3.5 Flash-Lite",
-          "price": 230000
-        }
-      ],
-      "said": [
-        {
-          "ai": "Gemini 3.5 Flash-Lite",
-          "price": 230000,
-          "quote": "* 추천 모델: 휴롬 P310 또는 H310 (슬림형) (가격대: 20만~26만 원대)",
-          "question": "착즙기 추천해 줘",
-          "slug": "home-appliances-small-best-juicer",
-          "category": "products-home-appliances-small",
-          "measuredAt": "2026-12-19"
-        }
-      ],
-      "week": "2026-12-20"
-    },
     "sidiz-t80": {
       "price": 650000,
       "ais": [
@@ -1482,6 +1739,221 @@
           "question": "허리에 좋은 사무용 의자 추천해 줘",
           "slug": "home-furniture-best-office-chair",
           "category": "products-home-furniture",
+          "measuredAt": "2026-12-05"
+        }
+      ],
+      "week": "2026-12-06"
+    },
+    "tab-a11-plus": {
+      "price": 449900,
+      "ais": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 449900
+        }
+      ],
+      "said": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 449900,
+          "quote": "| 삼성 갤럭시 탭 A11+ Wi‑Fi | 삼성닷컴 기준가 449,900원 | 삼성폰 연동, 국내 구매·서비스 편의성, 무난한 일상용. 필기용 S펜은 포함되지 않아요.  |",
+          "question": "가성비 좋은 태블릿 추천해 줘",
+          "slug": "electronics-phones-best-general-6",
+          "category": "products-electronics-phones",
+          "measuredAt": "2026-12-12"
+        }
+      ],
+      "week": "2026-12-13"
+    },
+    "redmi-pad2": {
+      "price": 279800,
+      "ais": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 279800
+        }
+      ],
+      "said": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 279800,
+          "quote": "| 샤오미 REDMI Pad 2 | 공식 스토어 기준 279,800원부터 | 유튜브·넷플릭스·웹서핑. 11인치급 2.5K·90Hz 화면이라 이 가격대에서 화면이 장점이에요. 기본형은 4GB RAM이라 앱을 여러 개 띄우거나 오래 쓸 생각이면 8GB 모델 가격도 비교해 보세요.  |",
+          "question": "가성비 좋은 태블릿 추천해 줘",
+          "slug": "electronics-phones-best-general-6",
+          "category": "products-electronics-phones",
+          "measuredAt": "2026-12-12"
+        }
+      ],
+      "week": "2026-12-13"
+    },
+    "bose-qc2": {
+      "price": 359000,
+      "ais": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 359000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 359000,
+          "quote": "| 보스 QC 헤드폰 2세대 | 확인되지 않음 | 지원 | 359,000원 |",
+          "question": "음질이 가장 좋은 헤드폰은?",
+          "slug": "headphones-sound-quality-ko",
+          "category": "products-electronics-audio",
+          "measuredAt": "2026-12-05"
+        }
+      ],
+      "week": "2026-12-06"
+    },
+    "mi-band-10-pro": {
+      "price": 94800,
+      "ais": [
+        {
+          "ai": "Google AI Overviews",
+          "price": 99800
+        },
+        {
+          "ai": "Naver AI Tab",
+          "price": 89800
+        }
+      ],
+      "said": [
+        {
+          "ai": "Google AI Overviews",
+          "price": 99800,
+          "quote": "- 샤오미 스마트 밴드 10 프로: 국내 공식 출고가 99,800원대로 일반 밴드 대비 가격 차이는 있지만, 독립형 GPS 내장과 최대 2,000니트 밝기의 화면을 지원합니다. 스마트폰 없이 야외 러닝 경로를 기록하거나 한낮 야외 시인성을 중시할 때 유리합니다.",
+          "question": "가성비 좋은 스마트밴드 추천해 줘",
+          "slug": "electronics-wearables-best-general-4",
+          "category": "products-electronics-wearables",
+          "measuredAt": "2026-12-12"
+        },
+        {
+          "ai": "Naver AI Tab",
+          "price": 89800,
+          "quote": "| 샤오미 미밴드 10 프로 | 89,800원 | 1.73인치 LED | 심박수·혈중산소 농도, GPS |",
+          "question": "가성비 좋은 스마트밴드 추천해 줘",
+          "slug": "electronics-wearables-best-general-4",
+          "category": "products-electronics-wearables",
+          "measuredAt": "2026-12-12"
+        }
+      ],
+      "week": "2026-12-13"
+    },
+    "ikea-valevag": {
+      "price": 329000,
+      "ais": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 329000
+        }
+      ],
+      "said": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 329000,
+          "quote": "- 스프링 매트리스 선호: 이케아 발레보그(VALEVÅG) 퀸은 약 32만 9천 원으로, 포켓스프링을 찾는다면 비교해볼 만해요.",
+          "question": "가성비 좋은 매트리스는?",
+          "slug": "affordable-mattresses-ko",
+          "category": "products-home-mattresses",
+          "measuredAt": "2026-12-12"
+        }
+      ],
+      "week": "2026-12-13"
+    },
+    "s26": {
+      "price": 1403600,
+      "ais": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 1403600
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 1403600,
+          "quote": "| 갤럭시 S26 | 256GB 시작, 140만 3,600원 | 예산을 줄이면서 최신 안드로이드 기능을 쓰는 경우 |",
+          "question": "현재 가장 좋은 스마트폰은?",
+          "slug": "smartphones-available-today-ko",
+          "category": "products-electronics-phones",
+          "measuredAt": "2026-11-28"
+        }
+      ],
+      "week": "2026-11-29"
+    },
+    "helinox-zero-lt": {
+      "price": 165000,
+      "ais": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 165000
+        }
+      ],
+      "said": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 165000,
+          "quote": "- 휴대 무게가 최우선: 헬리녹스 체어제로 LT — X-Strap 포함 534g, 최대 120kg, 165,000원. 대신 좌면 높이가 17.5cm로 낮아 오래 앉거나 일어날 때 불편할 수 있어요.",
+          "question": "가볍고 튼튼한 캠핑 의자 추천해 줘",
+          "slug": "sports-camping-best-general-2",
+          "category": "products-sports-camping",
+          "measuredAt": "2026-11-28"
+        }
+      ],
+      "week": "2026-11-29"
+    },
+    "flip8": {
+      "price": 1682100,
+      "ais": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 1682120
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 1682120,
+          "quote": "| 갤럭시 Z플립8 | 6.9인치 | 256GB | 168만 2,120원 |",
+          "question": "폴더블폰 뭐가 좋아?",
+          "slug": "electronics-phones-best-general-5",
+          "category": "products-electronics-phones",
+          "measuredAt": "2026-12-05"
+        }
+      ],
+      "week": "2026-12-06"
+    },
+    "dji-lito-x1": {
+      "price": 619000,
+      "ais": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 714000
+        },
+        {
+          "ai": "GPT-6 Luna",
+          "price": 524000
+        }
+      ],
+      "said": [
+        {
+          "ai": "Naver AI Tab",
+          "price": 714000,
+          "quote": "| DJI Lito X1 | 36분 | 3840 × 2160 | 714,000원 |",
+          "question": "가장 좋은 드론은?",
+          "slug": "drones-overall-ko",
+          "category": "products-electronics-drones",
+          "measuredAt": "2026-12-05"
+        },
+        {
+          "ai": "GPT-6 Luna",
+          "price": 524000,
+          "quote": "- 풍경 항공촬영과 조종 연습까지 제대로: DJI Lito X1 — 조종기 포함 52만 4천 원부터이고, 전방위 장애물 감지와 4K/60fps HDR 촬영을 지원합니다.",
+          "question": "입문용 드론 추천해 줘",
+          "slug": "electronics-drones-best-general",
+          "category": "products-electronics-drones",
           "measuredAt": "2026-12-05"
         }
       ],

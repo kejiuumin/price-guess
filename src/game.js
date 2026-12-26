@@ -1,4 +1,4 @@
-import { readDaily, readRecord, readSeen, write } from './store.js';
+import { dropGame, readDaily, readGame, readRecord, readSeen, saveGame, write } from './store.js';
 import { judge, pickDeck, dailyDeck, today } from './game-rules.js';
 import { play, setupButton } from './sound.js';
 import { ART } from './art.js';
@@ -70,6 +70,8 @@ function saveDaily(line) {
 const fair = () => products.filter((p) => officialGap(p.ai.price, p) || Math.abs(p.ai.price - p.price) <= p.price * 0.01);
 const cheaper = () => products.filter((p) => officialGap(p.ai.price, p) < -p.price * 0.01).length;
 /** 주소가 #play면 게임, 아니면 메인. 뒤로 가기도 그대로 된다. */
+let homeY = 0, clicked = false, first = true;
+addEventListener('click', (e) => { if (e.target.closest?.('a[href^="#"]')) { clicked = true; if (!$('#home').hidden) homeY = scrollY; } }, true);
 function route() {
   const hash = location.hash.match(/^#play(?:-(\w+))?$/);
   const playing = !!hash;
@@ -79,15 +81,22 @@ function route() {
   $('#home').hidden = playing;
   $('#bar-top').hidden = $('#game').hidden = !playing;
   document.body.classList.toggle('home', !playing);
-  if (playing) newGame();
+  document.querySelectorAll('[data-nav]').forEach((a) => (a.dataset.nav === (playing ? 'play' : 'mark') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  // 뒤로 가기나 새로 고침으로 왔으면 끝난 판도 그대로 보여 준다
+  const back = first ? performance.getEntriesByType('navigation')[0]?.type !== 'navigate' : !clicked;
+  if (playing) { if (!resume(back)) newGame(); }
   else {
     const r = record();
     $('#record').textContent = r.games ? `지금까지 ${r.games}판, 최고 기록 ${r.best}승` : `5문제, 1분이면 끝나요`;
     const d = daily();
     $('#today').textContent = d.date === today() ? `오늘의 5문제 완료: ${d.line}` : '오늘의 5문제';
     drawHome(d);
+    const g = readGame();
+    $('#play-go').textContent = g && !g.done && g.mode === 'all' ? `하던 게임 이어 하기 (${g.round + 1}번 문제)` : '가격 맞히러 가기';
   }
-  scrollTo(0, 0);
+  // 뒤로 왔으면 보던 자리로. 처음 열 때는 브라우저가 맞춰 준 자리를 건드리지 않는다
+  if (playing || !first) scrollTo(0, playing || clicked ? 0 : homeY);
+  first = clicked = false;
 }
 
 /** 최근 7일 출석과 담아 둔 제품 */
@@ -114,9 +123,19 @@ function newGame() {
     deck = pickDeck(pool, exact, seen(), ROUNDS);
   }
   round = 0; results = [];
-  ask();
+  keep(); ask();
+}
+/** 하던 판을 이 탭에만 적어 둔다. 제품을 보러 갔다 와도 이어진다 */
+const keep = (done = false) => saveGame({ mode, day: today(), ids: deck.map((p) => p.id), round, results: results.map((r) => [r.mine, r.result]), done });
+function resume(back) {
+  const g = readGame(), list = g?.ids.map((id) => products.find((p) => p.id === id));
+  if (!g || g.mode !== mode || !list.every(Boolean) || (mode === 'today' && g.day !== today()) || (g.done && !back)) { dropGame(); return false; }
+  deck = list; round = g.round; results = g.results.map(([mine, result], i) => ({ p: deck[i], mine, result }));
+  if (g.done) finish(true); else if (results[round]) reveal(deck[round], results[round].mine); else ask();
+  return true;
 }
 function score() {
+  $('#mode').textContent = mode === 'today' ? '오늘의 5문제' : cats.find((c) => c.id === mode)?.name ?? '가격 맞히기';
   $('#score').innerHTML = deck.map((_, i) => {
     const r = results[i]?.result;
     return `<li class="${r ?? (i === round ? 'now' : '')}" aria-label="${i + 1}번 ${r ? MARK[r] : ''}">${r ? MARK[r] : i + 1}</li>`;
@@ -138,6 +157,7 @@ function ask() {
   let guess = START, touched = false;
   $('#game').innerHTML = `
     <form>
+      ${round ? '' : '<p class="rule">막대를 움직여 가격을 맞혀 보세요. AI가 말한 가격보다 공식몰에 가까우면 이겨요.</p>'}
       <div class="tag pop">
         <div class="goods"><div class="art ${p.art}">${ART[p.art]}</div><h2>${esc(p.name)}</h2><p>${esc(p.spec)}</p></div>
         <div class="price"><label for="amount">${esc(p.mall)} 공식몰에서는 얼마일까요?</label>
@@ -177,7 +197,7 @@ function ask() {
 
 function reveal(p, mine) {
   const ai = p.ai.price, result = judge(mine, ai, p.price);
-  results.push({ p, mine, result });
+  results[round] = { p, mine, result }; keep();
   remember([...new Set([...seen(), p.id])]);
   const title = { win: '내가 더 가까웠어요', lose: 'AI가 더 가까웠어요', draw: '비겼어요' }[result];
   const last = round === deck.length - 1;
@@ -201,7 +221,7 @@ function reveal(p, mine) {
       <details><summary>AI가 실제로 한 말</summary>${p.ai.said.map((s) => `<blockquote><strong>${esc(s.ai)}</strong> ${won(s.price)}<br>${esc(cleanQuote(s.quote))}<br><a href="${questionUrl(s.slug)}" target="_blank" rel="noopener">GenRank.com 질문: ${esc(s.question)}</a> (${esc(s.measuredAt)} 측정)</blockquote>`).join('')}</details>
     </div>
     <button class="go">${last ? '결과 보기' : '다음 제품'}</button>`;
-  $('#game .go').onclick = () => { stopTimers(); round++; last ? finish() : ask(); scrollTo(0, 0); };
+  $('#game .go').onclick = () => { stopTimers(); if (last) finish(); else { round++; keep(); ask(); } scrollTo(0, 0); };
   const [meRow, aiRow] = document.querySelectorAll('.rows li');
   const slide = [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }];
   countUp($('#answer'), p.price, 1000);
@@ -230,15 +250,16 @@ function reveal(p, mine) {
   scrollTo(0, 0);
 }
 
-function finish() {
+function finish(again = false) {
   stopTimers();
   const n = (k) => results.filter((r) => r.result === k).length;
   const [w, l, d] = [n('win'), n('lose'), n('draw')];
   const line = `${w}승 ${l}패${d ? ` ${d}무` : ''}`;
-  saveRecord(w);
+  if (!again) saveRecord(w);
   const isToday = mode === 'today', d5 = isToday && saveDaily(line);
+  keep(true);
   const label = isToday ? `오늘의 5문제(${today()})` : mode === 'all' ? '' : cats.find((c) => c.id === mode).name;
-  play('finish');
+  if (!again) play('finish');
   score();
   $('#game').innerHTML = `
     <h2 class="verdict" tabindex="-1">AI 상대로 ${line}<small>이 게임의 제품 ${products.length}개 중 ${cheaper()}개는 AI가 공식몰보다 싸게 말했어요.${isToday && d5.streak > 1 ? ` ${d5.streak}일 연속으로 하고 있어요.` : ''}</small></h2>

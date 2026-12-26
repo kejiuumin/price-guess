@@ -34,7 +34,8 @@
    "mall": "LG전자",
    "match": "B182W13",
    "memberPrice": 440000,
-   "cat": "home"
+   "cat": "home",
+   "checked": "2026-12-26"
   },
   {
    "id": "ipad-a16",
@@ -59,7 +60,8 @@
    "url": "https://www.apple.com/kr/shop/buy-airpods/airpods-pro-3",
    "mall": "애플",
    "match": "(?:에어팟|AirPods) ?(?:Pro|프로) ?3",
-   "cat": "sound"
+   "cat": "sound",
+   "checked": "2026-12-26"
   },
   {
    "id": "sony-xm6",
@@ -85,7 +87,8 @@
    "mall": "삼성",
    "match": "(?:버즈|Buds) ?4 ?(?:Pro|프로)",
    "memberPrice": 339000,
-   "cat": "sound"
+   "cat": "sound",
+   "checked": "2026-12-26"
   },
   {
    "id": "iphone-17e",
@@ -125,7 +128,8 @@
    "match": "(?:갤럭시|Galaxy) ?Z ?(?:폴드|Fold) ?8(?! ?(?:울트라|Ultra))",
    "must": "512GB",
    "memberPrice": 2454000,
-   "cat": "phone"
+   "cat": "phone",
+   "checked": "2026-12-26"
   },
   {
    "id": "fold8-ultra",
@@ -138,7 +142,8 @@
    "match": "(?:갤럭시|Galaxy) ?Z ?(?:폴드|Fold) ?8 ?(?:울트라|Ultra)",
    "must": "512GB",
    "memberPrice": 2744000,
-   "cat": "phone"
+   "cat": "phone",
+   "checked": "2026-12-26"
   },
   {
    "id": "tab-s10-fe",
@@ -149,7 +154,8 @@
    "url": "https://www.samsung.com/sec/tablets/galaxy-tab-s10-fe/buy/?modelCode=SM-X520NZAAKOO",
    "mall": "삼성",
    "match": "(?:갤럭시|Galaxy) ?(?:탭|Tab) ?S10 ?FE(?! ?(?:\\+|플러스|Plus))",
-   "cat": "phone"
+   "cat": "phone",
+   "checked": "2026-12-26"
   },
   {
    "id": "ikea-vesteroy",
@@ -160,7 +166,8 @@
    "url": "https://www.ikea.com/kr/ko/p/vesteroey-pocket-sprung-mattress-extra-firm-light-blue-50470060/",
    "mall": "이케아",
    "match": "베스테뢰위|VESTERÖY",
-   "cat": "home"
+   "cat": "home",
+   "checked": "2026-12-26"
   },
   {
    "id": "apple-watch-se3",
@@ -185,7 +192,8 @@
    "url": "https://www.mi.com/kr/product-list/bands/band/",
    "mall": "샤오미",
    "match": "(?<!화웨이 )(?<!화웨이 스마트)밴드 ?11(?! ?(?:액티브|프로|Pro))",
-   "cat": "gear"
+   "cat": "gear",
+   "checked": "2026-12-26"
   },
   {
    "id": "jbl-flip7",
@@ -196,7 +204,8 @@
    "url": "https://kr.jbl.com/FLIP-7.html",
    "mall": "JBL",
    "match": "(?<!Z )(?<!Z)(?:Flip|FLIP|플립) ?7",
-   "cat": "sound"
+   "cat": "sound",
+   "checked": "2026-12-26"
   },
   {
    "id": "jbl-go4",
@@ -207,7 +216,8 @@
    "url": "https://kr.jbl.com/GO-4.html",
    "mall": "JBL",
    "match": "JBL ?(?:Go|GO|고) ?4",
-   "cat": "sound"
+   "cat": "sound",
+   "checked": "2026-12-26"
   },
   {
    "id": "at-lp60xbt",
@@ -232,7 +242,8 @@
    "url": "https://estore.kr.canon/estore/detailview/25463",
    "mall": "캐논",
    "match": "EOS R50(?! ?V)",
-   "cat": "gear"
+   "cat": "gear",
+   "checked": "2026-12-26"
   },
   {
    "id": "dji-mini5pro",
@@ -297,7 +308,8 @@
    "mall": "시디즈",
    "match": "T50 ?2세대",
    "memberPrice": 419000,
-   "cat": "home"
+   "cat": "home",
+   "checked": "2026-12-26"
   },
   {
    "id": "helinox-one",
@@ -308,7 +320,8 @@
    "url": "https://www.helinox.co.kr/shop/shopdetail.html?branduid=3552540",
    "mall": "헬리녹스",
    "match": "체어원(?! ?\\(re| ?하이백)",
-   "cat": "style"
+   "cat": "style",
+   "checked": "2026-12-26"
   },
   {
    "id": "tissot-prx",
@@ -319,7 +332,8 @@
    "url": "https://www.tissotwatches.com/ko-kr/T1374071109101.html",
    "mall": "티쏘",
    "match": "PRX ?(?:파워매틱|Powermatic) ?80",
-   "cat": "gear"
+   "cat": "gear",
+   "checked": "2026-12-26"
   },
   {
    "id": "lamy-safari",
@@ -345,7 +359,8 @@
    "url": "https://www.asics.co.kr/p/21192",
    "mall": "아식스",
    "match": "스카이 도쿄",
-   "cat": "style"
+   "cat": "style",
+   "checked": "2026-12-26"
   },
   {
    "id": "airpods-5",
@@ -804,7 +819,7 @@
    "match": "(?:레드미|REDMI|Redmi) ?(?:패드|Pad) ?2 ?(?:프로|Pro)",
    "cat": "phone",
    "checked": "2026-12-26",
-   "max": 499800,
+   "max": 519800,
    "maxWhy": "용량별"
   },
   {
@@ -855,6 +870,268 @@
    "mall": "시디즈",
    "match": "시디즈 T80(?!\\d)",
    "cat": "home",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "s26",
+   "name": "갤럭시 S26",
+   "spec": "자급제 · 256GB",
+   "art": "phone",
+   "price": 1403600,
+   "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S942NZKEKOO",
+   "mall": "삼성",
+   "match": "(?:갤럭시|Galaxy) ?S26(?! ?(?:\\+|플러스|Plus|울트라|Ultra|FE|시리즈))",
+   "must": "256GB",
+   "memberPrice": 1276600,
+   "cat": "phone",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "s26-plus",
+   "name": "갤럭시 S26 플러스",
+   "spec": "자급제 · 256GB",
+   "art": "phone",
+   "price": 1601600,
+   "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S947NZKAKOO",
+   "mall": "삼성",
+   "match": "(?:갤럭시|Galaxy) ?S26 ?(?:\\+|플러스|Plus)",
+   "must": "256GB",
+   "memberPrice": 1456700,
+   "cat": "phone",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "flip8",
+   "name": "갤럭시 Z 플립8",
+   "spec": "자급제 · 256GB",
+   "art": "fold",
+   "price": 1683000,
+   "url": "https://www.samsung.com/sec/smartphones/galaxy-z-flip8/buy/",
+   "mall": "삼성",
+   "match": "(?:갤럭시|Galaxy) ?Z ?(?:플립|Flip) ?8",
+   "must": "256GB",
+   "memberPrice": 1631700,
+   "cat": "phone",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "a37",
+   "name": "갤럭시 A37 5G",
+   "spec": "자급제 · 128GB",
+   "art": "phone",
+   "price": 598400,
+   "url": "https://www.samsung.com/sec/smartphones/galaxy-a37-5g-a376/SM-A376NLVAKOO/",
+   "mall": "삼성",
+   "match": "(?:갤럭시|Galaxy) ?A37",
+   "memberPrice": 568400,
+   "cat": "phone",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "tab-a11-plus",
+   "name": "갤럭시 탭 A11+",
+   "spec": "Wi-Fi · 128GB",
+   "art": "tablet",
+   "price": 449900,
+   "url": "https://www.samsung.com/sec/tablets/galaxy-tab-a11-wifi-x230n/SM-X230NZALKOO/",
+   "mall": "삼성",
+   "match": "(?:갤럭시|Galaxy) ?(?:탭|Tab) ?A11 ?(?:\\+|플러스|Plus)",
+   "cat": "phone",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "redmi-pad2",
+   "name": "레드미 패드 2",
+   "spec": "9.7인치 기본 모델 · Wi-Fi",
+   "art": "tablet",
+   "price": 279800,
+   "url": "https://www.mi.com/kr/product-list/tablets/tablet/",
+   "mall": "샤오미",
+   "match": "(?:레드미|REDMI|Redmi) ?(?:패드|Pad) ?2(?! ?(?:프로|Pro|SE))",
+   "cat": "phone",
+   "checked": "2026-12-26",
+   "max": 369800,
+   "maxWhy": "모델별"
+  },
+  {
+   "id": "galaxy-fit3",
+   "name": "갤럭시 핏3",
+   "spec": "스마트밴드",
+   "art": "watch",
+   "price": 89000,
+   "url": "https://www.samsung.com/sec/watches/galaxy-fit3-r390/SM-R390NZAAKOO/",
+   "mall": "삼성",
+   "match": "(?:갤럭시|Galaxy) ?(?:핏|Fit) ?3",
+   "cat": "gear",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "mi-band-10-pro",
+   "name": "샤오미 스마트밴드 10 프로",
+   "spec": "스마트밴드",
+   "art": "watch",
+   "price": 99800,
+   "url": "https://www.mi.com/kr/product-list/bands/band/",
+   "mall": "샤오미",
+   "match": "(?:밴드|Band) ?10 ?(?:프로|Pro)",
+   "cat": "gear",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "dji-lito-x1",
+   "name": "DJI 리토 X1",
+   "spec": "DJI RC-N3 포함",
+   "art": "drone",
+   "price": 524000,
+   "max": 946000,
+   "maxWhy": "구성별",
+   "url": "https://store.dji.com/kr/product/dji-lito-x1?set_region=KR",
+   "mall": "DJI",
+   "match": "(?:Lito|리토) ?X1",
+   "cat": "gear",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "bose-qc2",
+   "name": "보스 QC 헤드폰 2세대",
+   "spec": "무선 헤드폰",
+   "art": "headphone",
+   "price": 357000,
+   "max": 359000,
+   "maxWhy": "정가",
+   "url": "https://www.bose.co.kr/408/?idx=419",
+   "mall": "보스",
+   "match": "(?:QC|QuietComfort|콰이어트컴포트) ?(?:헤드폰|Headphones) ?(?:2세대|\\(2세대)",
+   "cat": "sound",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "anker-motion300",
+   "name": "앤커 모션 300",
+   "spec": "휴대용 블루투스 스피커",
+   "art": "speaker",
+   "price": 89000,
+   "max": 109000,
+   "maxWhy": "정가",
+   "url": "https://ankerkorea.co.kr/product/x/86/",
+   "mall": "앤커",
+   "match": "(?:모션|Motion) ?300",
+   "cat": "sound",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "at-sb727",
+   "name": "오디오테크니카 AT-SB727",
+   "spec": "휴대용 턴테이블",
+   "art": "turntable",
+   "price": 139000,
+   "url": "https://audio-technica.co.kr/product/at-sb727-bk/883/",
+   "mall": "오디오테크니카",
+   "match": "AT-SB727",
+   "cat": "sound",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "lg-b243w32",
+   "name": "LG 일반냉장고 B243W32",
+   "spec": "241L · 2도어",
+   "art": "fridge",
+   "price": 565000,
+   "url": "https://www.lge.co.kr/refrigerators/b243w32",
+   "mall": "LG전자",
+   "match": "B243W32",
+   "memberPrice": 560000,
+   "cat": "home",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "lg-b103w14",
+   "name": "LG 일반냉장고 B103W14",
+   "spec": "90L · 1도어",
+   "art": "fridge",
+   "price": 300000,
+   "url": "https://www.lge.co.kr/refrigerators/b103w14",
+   "mall": "LG전자",
+   "match": "B103W14",
+   "memberPrice": 290000,
+   "cat": "home",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "ikea-abygda",
+   "name": "이케아 오뷔그다 매트리스",
+   "spec": "퀸 150×200cm · 단단함",
+   "art": "bed",
+   "price": 279000,
+   "url": "https://www.ikea.com/kr/ko/p/abygda-foam-mattress-firm-white-70481468/",
+   "mall": "이케아",
+   "match": "오뷔그다|ÅBYGDA",
+   "cat": "home",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "ikea-valevag",
+   "name": "이케아 발레보그 매트리스",
+   "spec": "퀸 150×200cm · 가장 단단함",
+   "art": "bed",
+   "price": 379000,
+   "url": "https://www.ikea.com/kr/ko/p/valevag-pocket-sprung-mattress-super-firm-light-blue-70569989/",
+   "mall": "이케아",
+   "match": "발레보그|VALEVÅG",
+   "cat": "home",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "helinox-zero-lt",
+   "name": "헬리녹스 체어제로 LT",
+   "spec": "초경량 캠핑 의자",
+   "art": "camp",
+   "price": 165000,
+   "url": "https://www.helinox.co.kr/shop/shopbrand.html?type=M&xcode=034&mcode=001&scode=026",
+   "mall": "헬리녹스",
+   "match": "체어 ?제로 ?LT",
+   "cat": "home",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "tissot-gentleman",
+   "name": "티쏘 젠틀맨 파워매틱 80",
+   "spec": "40mm · 실리시움",
+   "art": "watch",
+   "price": 1410000,
+   "url": "https://www.tissotwatches.com/ko-kr/T1274071104100.html",
+   "mall": "티쏘",
+   "match": "젠틀맨 ?(?:파워매틱|Powermatic) ?80",
+   "cat": "style",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "hamilton-khaki",
+   "name": "해밀턴 카키 필드 오토",
+   "spec": "38mm · 오토매틱",
+   "art": "watch",
+   "price": 1170000,
+   "max": 1310000,
+   "maxWhy": "모델별",
+   "url": "https://www.hamiltonwatch.com/ko-kr/h70455533-khaki-field-auto.html",
+   "mall": "해밀턴",
+   "match": "(?:카키 ?필드|Khaki Field) ?(?:오토|Auto)(?!매틱)",
+   "must": "38mm",
+   "cat": "style",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "nike-vaporfly4",
+   "name": "나이키 베이퍼플라이 4",
+   "spec": "러닝화",
+   "art": "shoe",
+   "price": 247200,
+   "max": 319000,
+   "maxWhy": "정가",
+   "url": "https://www.nike.com/kr/w?q=%EB%B2%A0%EC%9D%B4%ED%8D%BC%ED%94%8C%EB%9D%BC%EC%9D%B4%204",
+   "mall": "나이키",
+   "match": "베이퍼플라이 ?4(?! ?SE)",
+   "cat": "style",
    "checked": "2026-12-26"
   }
  ]

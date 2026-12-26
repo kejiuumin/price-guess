@@ -17,8 +17,10 @@ const MIXED = /대신|보다|부터|전작|별도|시리즈|계열|또는|이나
 const LISTED = /[;·、\/]|,(?!\s*$)/;
 const NOT_PRICE = /^\s*(?:정도 )?(?:저렴|할인|차이|더 |비싸|싸|\/ ?월|\/ ?mo)/;
 const OTHER_SHOP = /다나와|쿠팡|코스트코|중고|직구|렌탈|회원가|실구매|병행|월 ?\d/;
+// "5G는 갤럭시 A37, 30만 원대 대화면은 포코"처럼 쉼표 뒤 가격에 새 주어(~은, ~는)가 이어지면 다음 제품 값이다
+const NEXT_ONE = (mid, post) => /,\s*$/.test(mid) && /^\s+[가-힣][가-힣 ]{0,11}[은는](?:\s|$)/.test(post);
 /** 제품 이름 뒤(mid)에 나온 가격이 정말 그 제품의 공식몰과 견줄 만한 가격인가. near는 가격 앞뒤, post는 가격 바로 뒤 글, alone은 그 줄에 가격이 하나뿐인지 */
-export const belongs = (mid, post, near, { table, alone } = {}) => mid.length <= (table ? 80 : 45) && !(table ? /대신|보다|별도|시리즈|또는/ : MIXED).test(mid) && (table || alone || !LISTED.test(mid)) && !NOT_PRICE.test(post) && !OTHER_SHOP.test(near);
+export const belongs = (mid, post, near, { table, alone } = {}) => mid.length <= (table ? 80 : 45) && !(table ? /대신|보다|별도|시리즈|또는/ : MIXED).test(mid) && (table || alone || !LISTED.test(mid)) && !NOT_PRICE.test(post) && !OTHER_SHOP.test(near) && !NEXT_ONE(mid, post);
 
 /** 글에서 첫 번째 가격이 있는 자리 */
 function firstAt(text) {

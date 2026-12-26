@@ -116,7 +116,7 @@ flowchart TB
     DATA --> BD["build.mjs<br>페이지 만들기"]
   end
   subgraph WEB["GitHub Pages"]
-    P["정적 페이지 71쪽"]
+    P["정적 페이지 91쪽"]
   end
   subgraph BR["사용자의 브라우저"]
     MK["mark.js, grade.js<br>채점"] --> R2["read.js<br>같은 규칙"]
@@ -247,7 +247,7 @@ sequenceDiagram
   U->>M: AI 답 붙여 넣기
   Note over U,R: 붙여 넣은 글은 브라우저 밖으로 나가지 않음
   M->>G: 답 채점
-  loop 제품 64개마다
+  loop 제품 84개마다
     G->>R: 이 제품의 가격이 있나
     R-->>G: 가격과 줄 번호, 없거나 헷갈리면 없음
   end
@@ -319,7 +319,7 @@ stateDiagram-v2
 
 ```mermaid
 flowchart LR
-  H["첫 화면<br>채점, 발견"] --> C["가격 확인<br>제품 64개 목록"]
+  H["첫 화면<br>채점, 발견"] --> C["가격 확인<br>제품 84개 목록"]
   H --> P["게임"]
   C --> D["제품 상세"]
   C -.-> Q["GenRank.com<br>질문 페이지"]
@@ -329,5 +329,10 @@ flowchart LR
   D --> P
   P --> D
   K["카테고리"] --> D
+  D --> K
   K --> P
 ```
+
+- 모든 화면 위에 같은 메뉴(채점 · 가격 찾기 · 게임)가 붙어 있고, 지금 있는 곳을 표시합니다.
+- 뒤로 가면 보던 자리와 채점 결과가 그대로 있습니다.
+- 게임 중에 제품을 보고 와도 같은 문제에서 이어집니다. 하던 판은 그 탭에만 적어 두고, 탭을 닫으면 사라집니다.

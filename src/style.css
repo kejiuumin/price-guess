@@ -138,8 +138,6 @@ blockquote a,blockquote small{font-size:13px}
 .art.speaker svg{transform-origin:50% 50%;animation:drop .6s cubic-bezier(.2,.9,.3,1.1),beat .6s .6s ease-in-out infinite}
 @keyframes beat{0%,100%{transform:none}30%{transform:scale(1.06)}}
 }
-#home>header{position:relative;padding:14px 0 6px}
-#home>header::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--tag)}
 .off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .hero .lead{margin-bottom:16px}
 #mark textarea{display:block;width:100%;min-height:104px;padding:14px 16px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:500 16px/1.5 Pretendard,sans-serif;resize:vertical;margin-bottom:10px}
@@ -176,3 +174,25 @@ blockquote a,blockquote small{font-size:13px}
 @media (prefers-reduced-motion:no-preference){.fresh .m-bad s{animation:cut .35s .25s both}.fresh .m-bad b,.fresh .s-score{animation:pen .3s .55s both}@keyframes cut{from{text-decoration-color:transparent}}@keyframes pen{from{opacity:0}}}
 header nav a{min-height:44px;display:inline-flex;align-items:center}
 #game summary{padding:13px 0;cursor:pointer}
+.top{position:sticky;top:0;z-index:5;padding:8px 0}
+.top::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--bg)}
+.home .top::before{background:var(--tag)}
+.top nav{display:flex;gap:2px;white-space:nowrap}
+.top nav a{position:relative;margin:0;padding:0 11px}
+.top nav [aria-current]{color:#fff}
+.top nav [aria-current]::before{content:"";position:absolute;z-index:-1;inset:5px 0;border-radius:17px;background:var(--ink)}
+#bar-top{width:100%;max-width:480px;display:flex;justify-content:space-between;align-items:center;padding:8px 0 12px}
+.how{list-style:none;padding:0;counter-reset:n;margin-bottom:16px;font-size:16px;font-weight:600}
+.how li{counter-increment:n;display:flex;gap:10px;padding:3px 0}
+.how li::before{content:counter(n);flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center}
+.rule{font-weight:600;margin-bottom:12px}
+.crumb{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15px;text-decoration:none}
+.crumb::before{content:"";width:9px;height:9px;margin:0 8px 0 3px;border:solid var(--ink);border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
+.crumb+h1{margin-top:0}
+.jump{margin-top:14px}
+.versus .cats{justify-content:center;margin-top:10px}
+.group{scroll-margin-top:64px}
+.group h2{margin-top:28px}
+#graded,.results{scroll-margin-top:70px}
+@media (max-width:350px){.top .logo{font-size:17px}.top nav a{padding:0 8px}}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}.top{view-transition-name:top}html{scroll-behavior:auto}#game:not([hidden]),#home:not([hidden]){animation:come .22s ease-out}@keyframes come{from{opacity:0}}}
