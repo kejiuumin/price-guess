@@ -19,8 +19,11 @@ const NOT_PRICE = /^\s*(?:정도 )?(?:저렴|할인|차이|더 |비싸|싸|\/ ?�
 const OTHER_SHOP = /다나와|쿠팡|코스트코|중고|직구|렌탈|회원가|실구매|병행|월 ?\d/;
 // "5G는 갤럭시 A37, 30만 원대 대화면은 포코"처럼 쉼표 뒤 가격에 새 주어(~은, ~는)가 이어지면 다음 제품 값이다
 const NEXT_ONE = (mid, post) => /,\s*$/.test(mid) && /^\s+[가-힣][가-힣 ]{0,11}[은는](?:\s|$)/.test(post);
+// 이름과 가격 사이에 설명이 길어도, 가격 바로 앞이 "공식몰 가격은 약"처럼 가격표 말뿐이고 그 줄에 다른 가격이 없으면 이 제품의 값이다
+const LABEL = /(?:^|[.,—–:·]|(?:[고며서이]|만|데),?)\s*(?:(?:국내|한국|공식|온라인|스토어|삼성|애플|소니|LG|JBL|보스|앤커|샤오미|헬리녹스|티쏘|시디즈|휴롬|쿠쿠|이케아|기준|현재|지금|최근|검색된|확인된|Wi.?Fi|\d+GB|자급제|기본|모델|제품|퀸)(?:몰|닷컴|코리아)?(?:에서|의|은|는)?\s*){0,7}(?:가격|판매가|기준가|정가|출고가|국내가|공식가|판매 가격)[은는이가]?\s*(?:현재|지금|대략|약|모델에 따라)?\s*(?:약)?\s*$/;
+const ELSE = /대신|보다|전작|별도|시리즈|계열|각각|또는|반면|다른 |이전|구형|단종|해외/;
 /** 제품 이름 뒤(mid)에 나온 가격이 정말 그 제품의 공식몰과 견줄 만한 가격인가. near는 가격 앞뒤, post는 가격 바로 뒤 글, alone은 그 줄에 가격이 하나뿐인지 */
-export const belongs = (mid, post, near, { table, alone } = {}) => mid.length <= (table ? 80 : 45) && !(table ? /대신|보다|별도|시리즈|또는/ : MIXED).test(mid) && (table || alone || !LISTED.test(mid)) && !NOT_PRICE.test(post) && !OTHER_SHOP.test(near) && !NEXT_ONE(mid, post);
+export const belongs = (mid, post, near, { table, alone } = {}) => (alone && mid.length <= 260 && LABEL.test(mid) && !ELSE.test(mid) && !NOT_PRICE.test(post) && !OTHER_SHOP.test(near)) || mid.length <= (table ? 80 : 45) && !(table ? /대신|보다|별도|시리즈|또는/ : MIXED).test(mid) && (table || alone || !LISTED.test(mid)) && !NOT_PRICE.test(post) && !OTHER_SHOP.test(near) && !NEXT_ONE(mid, post);
 
 /** 글에서 첫 번째 가격이 있는 자리 */
 function firstAt(text) {

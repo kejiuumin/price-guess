@@ -20,11 +20,11 @@
 
 | 파일 | 내용 | 개수 | 통과 |
 |---|---|---:|---:|
-| [`extract.test.mjs`](../tests/extract.test.mjs) | 가격 읽기, 게임 규칙, 날짜 찾기 | 20 | 20 |
-| [`grade.test.mjs`](../tests/grade.test.mjs) | 채점 | 8 | 8 |
+| [`extract.test.mjs`](../tests/extract.test.mjs) | 가격 읽기, 게임 규칙, 날짜 찾기 | 21 | 21 |
+| [`grade.test.mjs`](../tests/grade.test.mjs) | 채점 | 9 | 9 |
 | [`site.test.mjs`](../tests/site.test.mjs) | 가격 비교, 담기, API 실패 | 4 | 4 |
 | [`security.test.mjs`](../tests/security.test.mjs) | 보안 | 15 | 15 |
-| **합계** | | **47** | **47** |
+| **합계** | | **49** | **49** |
 
 ## 3. 시험 사례
 

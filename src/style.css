@@ -196,3 +196,5 @@ header nav a{min-height:44px;display:inline-flex;align-items:center}
 #graded,.results{scroll-margin-top:70px}
 @media (max-width:350px){.top .logo{font-size:17px}.top nav a{padding:0 8px}}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}.top{view-transition-name:top}html{scroll-behavior:auto}#game:not([hidden]),#home:not([hidden]){animation:come .22s ease-out}@keyframes come{from{opacity:0}}}
+.lost{margin:22px 0 4px}.lost h3{font-size:18px;font-weight:800;letter-spacing:-.02em}.lost .fixes{margin:4px 0 0}
+.fixes+.go,.lost+.go{margin-top:16px}

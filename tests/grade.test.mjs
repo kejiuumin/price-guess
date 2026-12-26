@@ -31,3 +31,10 @@ test('모든 제품이 화면에 적힌 이름과 띄어쓰기를 붙인 이름�
   }
   assert.deepEqual(wrong, []);
 });
+test('모르는 제품은 이름만 골라 찾아보게 하고, 분류 제목은 이름으로 보지 않는다', () => {
+  const html = sheetHtml(grade('1. 데논 DP-400: 약 60만 원\n- 가성비 추천: 3만 원대\n| 아쉬운 점 | 10만 원대 |', products), { checkedAt: '2026-12-26' });
+  assert.match(html, /google\.com\/search\?q=%EB%8D%B0%EB%85%BC%20DP-400%20/); assert.equal(html.match(/google\.com/g).length, 1);
+  const own = sheetHtml(grade('갤럭시 Z 폴드8: 200만 원', products), { checkedAt: '2026-12-26' });
+  assert.match(own, /p\/fold8\//); assert.doesNotMatch(own, /google/);
+  assert.doesNotMatch(sheetHtml(grade('"><img src=x onerror=1> DP-400: 60만 원', products), { checkedAt: '2026-12-26' }), /<img/);
+});

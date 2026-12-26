@@ -122,6 +122,7 @@ const arts = Object.values(ART).map((a) => `<span>${a}</span>`).join('');
 const biggest = [...live].sort((a, b) => Math.abs(off(b.ai.price, b)) - Math.abs(off(a.ai.price, a))).slice(0, 5);
 const sampleName = (x) => { const g = grade(x.text, data.products), m = g.bad[0] ?? g.ok[0]; return m.product.name; };
 await page('', {
+  ld: { '@context': 'https://schema.org', '@type': 'WebApplication', name: NAME, url: SITE, applicationCategory: 'ShoppingApplication', operatingSystem: 'All', inLanguage: 'ko', offers: { '@type': 'Offer', price: 0, priceCurrency: 'KRW' }, description: 'AI가 추천해 준 답을 붙여 넣으면 가격마다 제조사 공식몰 가격과 맞는지 채점하는 무료 웹사이트' },
   title: 'AI가 말한 가격 채점하기: 공식몰 가격과 비교', up: '', og: 'home', bodyClass: 'home',
   desc: 'ChatGPT나 제미나이가 추천해 준 답을 붙여 넣으면 가격마다 공식몰과 맞는지 채점해 드려요. AI보다 가격을 잘 맞히는지 겨루는 게임도 있어요.',
   script: ['art', 'format', 'game-rules', 'grade', 'read', 'sound', 'store', 'watch'].map((m) => `<link rel="modulepreload" href="${m}.js">`).join('') + '<script type="module" src="mark.js"></script><script type="module" src="game.js"></script><script type="module" src="page.js"></script>',
@@ -228,7 +229,7 @@ for (const p of products) {
     title: `${p.name} 가격, AI 말 믿어도 될까?`, up: '../../', og: `p-${p.id}`,
     desc: `${p.name}(${p.spec}) 공식몰 가격은 ${won(p.price)}. ${verdict(p)}. AI별로 말한 가격과 공식몰 링크를 확인하세요.`,
     script: '<script type="module" src="../../page.js"></script>',
-    ld: { '@context': 'https://schema.org', '@type': 'WebPage', name: `${p.name} 가격, AI 말 믿어도 될까?`, about: { '@type': 'Product', name: p.name } },
+    ld: { '@context': 'https://schema.org', '@type': 'WebPage', name: `${p.name} 가격, AI 말 믿어도 될까?`, about: { '@type': 'Product', name: p.name }, dateModified: p.checked ?? data.checkedAt, breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [['전체 제품', 'check/'], [cat.name, `c/${p.cat}/`], [p.name, `p/${p.id}/`]].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })) } },
     body: `${top('../../')}
 <main class="doc">
   <a class="crumb" href="../../c/${p.cat}/">${cat.name}</a>

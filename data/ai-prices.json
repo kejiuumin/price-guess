@@ -83,15 +83,49 @@
       ],
       "week": "2026-12-20"
     },
-    "buds4-pro": {
-      "price": 300000,
+    "sony-xm6": {
+      "price": 429000,
       "ais": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 429000
+        }
+      ],
+      "said": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 429000,
+          "quote": "- 기종 상관없이 프리미엄 ANC: Sony WF-1000XM6 — 소음 차단과 음악 감상을 중요하게 볼 때 후보예요. 소니코리아 공식 가격은 42만 9천 원입니다.",
+          "question": "무선 이어폰 추천해 줘",
+          "slug": "electronics-audio-best-general",
+          "category": "products-electronics-audio",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "buds4-pro": {
+      "price": 329500,
+      "ais": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 359000
+        },
         {
           "ai": "Naver AI Briefing",
           "price": 300000
         }
       ],
       "said": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 359000,
+          "quote": "- 갤럭시폰: 갤럭시 버즈4 프로 — 갤럭시와 연동 기능을 잘 쓰고 싶다면 우선 추천해요. ANC·주변 소리 기능을 갖췄고, 삼성 공식 기준가는 35만 9천 원입니다.",
+          "question": "무선 이어폰 추천해 줘",
+          "slug": "electronics-audio-best-general",
+          "category": "products-electronics-audio",
+          "measuredAt": "2026-12-19"
+        },
         {
           "ai": "Naver AI Briefing",
           "price": 300000,
@@ -207,14 +241,27 @@
       "week": "2026-12-20"
     },
     "tab-s10-fe": {
-      "price": 724000,
+      "price": 751500,
       "ais": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 779000
+        },
         {
           "ai": "Naver AI Tab",
           "price": 724000
         }
       ],
       "said": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 779000,
+          "quote": "필기가 주목적이라면 우선 갤럭시 탭 S10 FE를 추천해요. S펜이 포함돼 있고 화면도 넉넉해서 강의 자료에 바로 필기하기 좋습니다. 삼성 공식몰 기준 128GB Wi‑Fi 모델 가격은 현재 약 77만 9천 원이에요.",
+          "question": "필기하기 좋은 태블릿 추천해 줘",
+          "slug": "electronics-phones-best-general",
+          "category": "products-electronics-phones",
+          "measuredAt": "2026-12-19"
+        },
         {
           "ai": "Naver AI Tab",
           "price": 724000,
@@ -228,14 +275,27 @@
       "week": "2026-12-20"
     },
     "mi-band-11": {
-      "price": 69800,
+      "price": 73300,
       "ais": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 76800
+        },
         {
           "ai": "Naver AI Tab",
           "price": 69800
         }
       ],
       "said": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 76800,
+          "quote": "가성비만 보면 샤오미 스마트밴드 11을 가장 먼저 추천해요. 한국 공식몰 가격이 76,800원이고, AMOLED 화면·5ATM 방수·150가지 이상 운동 모드를 갖췄습니다. 다만 내장 GPS는 없어서 달리기 경로를 기록하려면 휴대폰을 함께 가져가야 해요.",
+          "question": "가성비 좋은 스마트밴드 추천해 줘",
+          "slug": "electronics-wearables-best-general-4",
+          "category": "products-electronics-wearables",
+          "measuredAt": "2026-12-19"
+        },
         {
           "ai": "Naver AI Tab",
           "price": 69800,
@@ -249,11 +309,11 @@
       "week": "2026-12-20"
     },
     "jbl-flip7": {
-      "price": 157000,
+      "price": 151000,
       "ais": [
         {
           "ai": "GPT-6 Luna",
-          "price": 169000
+          "price": 157000
         },
         {
           "ai": "Naver AI Briefing",
@@ -276,6 +336,15 @@
           "quote": "| JBL FLIP7 | 휴대용 캠핑/방수, 14만 원대 | 캠핑, 샤워 등 야외 활동 |",
           "question": "휴대용 블루투스 스피커 추천해 줘",
           "slug": "electronics-speakers-best-general",
+          "category": "products-electronics-speakers",
+          "measuredAt": "2026-12-19"
+        },
+        {
+          "ai": "GPT-6 Luna",
+          "price": 145000,
+          "quote": "- 휴대·야외, 블루투스: JBL Flip 7 — 방수와 휴대성이 장점이고, 국내가는 대략 14만 원대예요.",
+          "question": "가격 대비 음질이 좋은 스피커는?",
+          "slug": "speakers-offer-sound-price-ko",
           "category": "products-electronics-speakers",
           "measuredAt": "2026-12-19"
         }
@@ -395,6 +464,27 @@
           "question": "IH 압력밥솥 추천해 줘",
           "slug": "home-appliances-small-best-rice-cooker",
           "category": "products-home-appliances-small",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "helinox-one": {
+      "price": 115000,
+      "ais": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 115000
+        }
+      ],
+      "said": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 115000,
+          "quote": "가볍고 튼튼한 균형을 원하면 헬리녹스 체어원을 추천해요. 패킹 무게가 약 970g, 최대 허용 중량은 145kg이고 공식몰 가격은 11만 5천 원입니다. 초경량 모델보다 앉았을 때 안정감과 편안함을 기대하기 좋아, 캠핑장에서 두루 쓰기 무난한 선택이에요.",
+          "question": "가볍고 튼튼한 캠핑 의자 추천해 줘",
+          "slug": "sports-camping-best-general-2",
+          "category": "products-sports-camping",
           "measuredAt": "2026-12-19"
         }
       ],
@@ -707,7 +797,7 @@
         {
           "ai": "GPT-6 Luna",
           "price": 389000,
-          "quote": "- 40만 원 안팎 — AT-LP70XBT: 조금 더 투자해 오래 쓸 만한 입문기로 추천. 공식 판매가는 38만 9천 원입니다.",
+          "quote": "처음 쓰는 거라면 오디오테크니카 AT-LP70XBT를 가장 추천해요. 자동 재생이라 조작이 쉽고, 블루투스와 유선 연결을 모두 지원해요. 국내 공식 판매가는 38만 9천 원이고, 판매처나 할인에 따라 달라질 수 있어요.",
           "question": "입문용 턴테이블 추천해 줘",
           "slug": "electronics-speakers-best-general-2",
           "category": "products-electronics-speakers",
@@ -801,11 +891,15 @@
       "week": "2026-12-20"
     },
     "hurom-h310": {
-      "price": 230000,
+      "price": 279500,
       "ais": [
         {
           "ai": "Gemini 3.5 Flash-Lite",
           "price": 230000
+        },
+        {
+          "ai": "GPT-6 Luna",
+          "price": 329000
         }
       ],
       "said": [
@@ -813,6 +907,15 @@
           "ai": "Gemini 3.5 Flash-Lite",
           "price": 230000,
           "quote": "* 추천 모델: 휴롬 P310 또는 H310 (슬림형) (가격대: 20만~26만 원대)",
+          "question": "착즙기 추천해 줘",
+          "slug": "home-appliances-small-best-juicer",
+          "category": "products-home-appliances-small",
+          "measuredAt": "2026-12-19"
+        },
+        {
+          "ai": "GPT-6 Luna",
+          "price": 329000,
+          "quote": "- 작고 부담 적은 제품: 휴롬 H310 — 주로 1~2인분을 만들거나 주방 공간이 좁을 때 좋아요. 크기 16 × 17.2 × 39.5cm, 무게 3.4kg이고 공식몰 판매가는 32만 9천 원이에요.",
           "question": "착즙기 추천해 줘",
           "slug": "home-appliances-small-best-juicer",
           "category": "products-home-appliances-small",
@@ -857,6 +960,27 @@
           "quote": "| 갤럭시 A37 | 6.7인치 | 128GB | 6GB | 598,400원 |",
           "question": "가성비 좋은 스마트폰 추천해 줘",
           "slug": "electronics-phones-best-general-2",
+          "category": "products-electronics-phones",
+          "measuredAt": "2026-12-19"
+        }
+      ],
+      "week": "2026-12-20"
+    },
+    "tab-a11-plus": {
+      "price": 449900,
+      "ais": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 449900
+        }
+      ],
+      "said": [
+        {
+          "ai": "GPT-6 Luna",
+          "price": 449900,
+          "quote": "용도를 아직 안 정하셨다면, 대부분의 가벼운 사용에는 갤럭시 탭 A11+ Wi‑Fi 128GB를 추천해요. 영상·웹서핑·인강용으로 무난하고, 삼성닷컴 기준 가격은 44만 9,900원입니다. 다만 S펜 필기용으로는 맞지 않아요.",
+          "question": "가성비 좋은 태블릿 추천해 줘",
+          "slug": "electronics-phones-best-general-6",
           "category": "products-electronics-phones",
           "measuredAt": "2026-12-19"
         }
@@ -1078,36 +1202,6 @@
       ],
       "week": "2026-12-20"
     },
-    "sony-xm6": {
-      "price": 425000,
-      "ais": [
-        {
-          "ai": "Claude Haiku 5.5",
-          "price": 425000
-        }
-      ],
-      "said": [
-        {
-          "ai": "Claude Haiku 5.5",
-          "price": 425000,
-          "quote": "1. 최고 성능: 소니 WF-1000XM6 (약 42만 원대) 노이즈캔슬링만 놓으면 소니 WF-1000XM6가 새 기준이다라는 평가가 많습니다. 이전 모델인 XM5가 31만 원대로 내려왔다는 점도 참고하세요.",
-          "question": "노이즈캔슬링 잘 되는 무선 이어폰 뭐야?",
-          "slug": "electronics-audio-best-general-3",
-          "category": "products-electronics-audio",
-          "measuredAt": "2026-12-12"
-        },
-        {
-          "ai": "Claude Haiku 5.5",
-          "price": 425000,
-          "quote": "- 소니 WF-1000XM6: 노이즈 캔슬링 성능 면에서 현재 기준으로 꼽히며, 42만 원대 수준으로 소개되어 있습니다. 노이즈캔슬링만 놓고 보면 소니 WF-1000XM6가 새 기준이다. 42만 원대.",
-          "question": "무선 이어폰 추천해 줘",
-          "slug": "electronics-audio-best-general",
-          "category": "products-electronics-audio",
-          "measuredAt": "2026-12-12"
-        }
-      ],
-      "week": "2026-12-13"
-    },
     "ikea-vesteroy": {
       "price": 259000,
       "ais": [
@@ -1212,27 +1306,6 @@
         }
       ],
       "week": "2026-11-15"
-    },
-    "helinox-one": {
-      "price": 125000,
-      "ais": [
-        {
-          "ai": "Claude Haiku 5.5",
-          "price": 125000
-        }
-      ],
-      "said": [
-        {
-          "ai": "Claude Haiku 5.5",
-          "price": 125000,
-          "quote": "- 헬리녹스 체어원: 무게 890g으로 백패킹에 맞춘 제품이고, 가격은 12만 원대입니다. 다만 가격 부담이 있다는 평이 많습니다.",
-          "question": "가볍고 튼튼한 캠핑 의자 추천해 줘",
-          "slug": "sports-camping-best-general-2",
-          "category": "products-sports-camping",
-          "measuredAt": "2026-11-21"
-        }
-      ],
-      "week": "2026-11-22"
     },
     "airpods-5": {
       "price": 199000,
@@ -1743,27 +1816,6 @@
         }
       ],
       "week": "2026-12-06"
-    },
-    "tab-a11-plus": {
-      "price": 449900,
-      "ais": [
-        {
-          "ai": "GPT-6 Luna",
-          "price": 449900
-        }
-      ],
-      "said": [
-        {
-          "ai": "GPT-6 Luna",
-          "price": 449900,
-          "quote": "| 삼성 갤럭시 탭 A11+ Wi‑Fi | 삼성닷컴 기준가 449,900원 | 삼성폰 연동, 국내 구매·서비스 편의성, 무난한 일상용. 필기용 S펜은 포함되지 않아요.  |",
-          "question": "가성비 좋은 태블릿 추천해 줘",
-          "slug": "electronics-phones-best-general-6",
-          "category": "products-electronics-phones",
-          "measuredAt": "2026-12-12"
-        }
-      ],
-      "week": "2026-12-13"
     },
     "redmi-pad2": {
       "price": 279800,

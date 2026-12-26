@@ -27,12 +27,17 @@ export function grade(answer, products) {
     (right ? ok : bad).push(mark);
   }
   bad.sort((a, b) => Math.abs(officialGap(b.price, b.product)) - Math.abs(officialGap(a.price, a.product)));
-  return { lines: lines.filter((l) => l.marks.length), ok, bad, unknown: lines.reduce((n, l) => n + l.marks.filter((m) => m.kind === 'unknown').length, 0) };
+  return { products, lines: lines.filter((l) => l.marks.length), ok, bad, unknown: lines.reduce((n, l) => n + l.marks.filter((m) => m.kind === 'unknown').length, 0) };
 }
 /** 틀린 값을 짚어 주고 나머지는 근거를 달라고 하는 질문 */
 export function askAgain(g, checkedAt) {
   const wrong = g.bad.map((m) => `- ${m.product.name}: 네가 말한 가격은 ${m.token.trim()}인데, ${m.product.mall} 공식몰은 ${priceText(m.product)}이야 (${m.product.checked ?? checkedAt} 확인).`);
   return `${wrong.length ? `방금 추천에서 가격이 공식몰과 달라.\n${wrong.join('\n')}\n\n` : ''}추천한 제품마다 이 세 가지를 붙여서 다시 정리해 줘.\n1. 제조사 공식몰 판매가 (할인가는 따로)\n2. 그 가격이 나온 공식몰 링크\n3. 며칠에 확인한 가격인지\n확인하지 못한 가격은 모른다고 말해 줘.`;
+}
+/** 확인 못 한 가격이 어느 제품 것인지: 가격 앞, 줄 맨 앞에 나온 이름만 쓴다. 분류나 가격대 제목이면 버린다 */
+export function nameOf({ text, marks }) {
+  const head = text.slice(0, marks[0].at).replace(/^[\s|#*•\-–—]*(?:\d{1,2}[.)]\s+)?/, '').split(/\s*(?:[|:：—–(,~]|\s-\s)/)[0].trim();
+  return head.length >= 4 && head.length <= 34 && /\d|[A-Za-z]{2}/.test(head) && /[A-Za-z가-힣]{2}/.test(head) && !/원대|만\s*원|가격|예산|가성비|입문|추천|브랜드|특징|제품|모델|구간|이하|이상|최저|중시|우선|좋|싶|사용|취향|기준|시리즈|결론|탑재|& | vs |!|\+ |[은는을를](?:\s|$)|[다요면점용형] ?$|등$/.test(head) ? head : '';
 }
 const markHtml = (m) => m.kind === 'bad' ? `<span class="m-bad"><s>${esc(m.token)}</s> <b>${priceText(m.product)}</b></span>` : `<span class="m-${m.kind}">${esc(m.token)}</span>${m.kind === 'ok' && m.product.maxWhy === '정가' && m.price > m.product.price * 1.01 ? ` <b class="now">지금은 ${won(m.product.price)}</b>` : ''}`;
 const lineHtml = ({ text, marks }) => {
@@ -47,6 +52,12 @@ export function headline(g) {
   const m = g.bad[0], d = -officialGap(m.price, m.product) || m.product.price - m.price;
   return `${m.product.name}, 공식몰은 ${short(Math.abs(d)).replaceAll(' ', '\u00a0')} ${d > 0 ? '더 비싸요' : '더 싸요'}`;
 }
+/** 우리가 공식몰 가격을 모르는 제품은 직접 찾아보게 이어 준다 */
+function lost(g, up) {
+  const link = (n) => { const p = g.products.find((x) => new RegExp(x.match).test(n)); return p ? `<a class="f-go" href="${up}p/${esc(p.id)}/">공식몰 가격 보기</a>` : `<a class="f-go" href="https://www.google.com/search?q=${encodeURIComponent(`${n} 공식몰 가격`)}" target="_blank" rel="noopener noreferrer">구글에서 찾기</a>`; };
+  const names = [...new Set(g.lines.filter((l) => l.marks.every((m) => m.kind === 'unknown')).map(nameOf).filter(Boolean))].slice(0, 5);
+  return names.length ? `<div class="lost"><h3>확인 못 한 제품, 공식몰 찾아보기</h3><ul class="fixes">${names.map((n) => `<li><span class="f-name">${esc(n)}</span>${link(n)}</li>`).join('')}</ul><p class="g-tip">구글에서 찾기를 누르면 그 제품 이름만 구글로 가요. 붙여 넣은 글은 보내지 않아요.</p></div>` : '';
+}
 /** 채점한 답안지 + 다음 할 일 */
 export function sheetHtml(g, { checkedAt, from = '', up = '' }) {
   const total = g.ok.length + g.bad.length;
@@ -58,7 +69,7 @@ export function sheetHtml(g, { checkedAt, from = '', up = '' }) {
   <p class="key">${g.ok.length ? '<span class="m-ok">맞음</span> ' : ''}${g.bad.length ? '<span class="m-bad"><s>공식몰과 다름</s> <b>공식몰 가격</b></span> ' : ''}${g.unknown ? '<span class="m-unknown">확인 못 한 가격</span>' : ''}</p>
 </div>
 ${g.bad.length ? `<ul class="fixes">${g.bad.map((m) => `<li><a class="f-name" href="${up}p/${esc(m.product.id)}/">${esc(m.product.name)}</a><a class="f-go" href="${esc(safeUrl(m.product.url))}" target="_blank" rel="noopener">${esc(m.product.mall)} 공식몰 열기</a></li>`).join('')}</ul>` : ''}
-<button type="button" class="go" data-ask="${esc(askAgain(g, checkedAt))}">${g.bad.length ? '다른 가격 짚어서 AI에게 다시 묻기' : '공식몰 링크와 날짜를 달라고 다시 묻기'}</button>
+${lost(g, up)}<button type="button" class="go" data-ask="${esc(askAgain(g, checkedAt))}">${g.bad.length ? '다른 가격 짚어서 AI에게 다시 묻기' : '공식몰 링크와 날짜를 달라고 다시 묻기'}</button>
 <p class="g-tip" role="status">누르면 질문이 복사돼요. 답을 준 AI에게 그대로 붙여 넣으세요.</p>`;
 }
 /** 첫 화면에 보여 줄 실제 답변을 고른다. 가격이 나온 줄만 남긴다 */
