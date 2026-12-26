@@ -14,7 +14,9 @@ const A = { id: 'a', match: '에어팟 프로 3' }, B = { id: 'b', match: 'WF-10
 test('줄의 주인공이 다른 제품이면 그 가격을 가져오지 않는다', () => {
   const line = '- 소니 WF-1000XM6: 에어팟 프로 3와 함께 꼽혔고 시세는 42만 원대입니다.';
   assert.equal(findPrice(line, A, [A, B]), null);
-  assert.equal(findPrice(line, B, [A, B]).price, 425000);
+  // 누구 가격인지 헷갈리는 줄은 주인공 제품이라도 쓰지 않는다
+  assert.equal(findPrice(line, B, [A, B]), null);
+  assert.equal(findPrice('- 소니 WF-1000XM6: 시세는 42만 원대입니다.', B, [A, B]).price, 425000);
 });
 test('할인가라고 말한 가격은 쓰지 않는다', () => assert.equal(findPrice('에어팟 프로 3 최저가 29만 원', A, [A]), null));
 test('승패: 더 가까운 쪽이 이기고, 차이가 정답의 1% 이내면 무승부', () => {
@@ -47,4 +49,23 @@ test('오늘의 5문제는 같은 날이면 같고, 날이 바뀌면 달라진�
 test('"공식 제품에는"은 공식 가격이라는 말이 아니다', () => {
   assert.equal(saysOfficial('공식몰 기준 44만 9천 원'), true);
   assert.equal(saysOfficial('공식 제품에는 카트리지가 포함'), false);
+});
+import { priceDate } from '../scripts/extract.mjs';
+test('언제 가격인지: 확인한 날짜만 세고, 출시일·마감일·날짜 없는 말은 세지 않는다', () => {
+  const dated = (t) => Boolean(priceDate(t)?.quote);
+  assert.equal(priceDate('가격은 확인해 보세요'), null);
+  assert.ok(dated('미니5 103만 원\n*가격·재고는 2026년 12월 19일 DJI 한국 공식 스토어 기준입니다.*'));
+  assert.ok(dated('밴드 5만 원. 가격은 **2026년 11월 28일 확인 기준**이라 바뀔 수 있습니다.'));
+  assert.ok(dated('가격: 499,000원 * 가격 25년 7월 기준*'));
+  assert.ok(dated('캐논은 2026년 1월 5일부터 키트를 115만 9천 원으로 안내했지만'));
+  assert.ok(!dated('국내 출시가 7만 6,800원이고, 오늘(10월 25일)까지 5천 원 할인 행사가 안내돼 있어요.'));
+  assert.ok(!dated('가격은 확인 시점의 공식몰 기준 5만 원입니다.'));
+  assert.ok(!dated('2024년 4월 국내에 출시됐으며 공식 출시 가격은 8만9,000원입니다.'));
+  assert.ok(!dated('정가 29만 9천 원입니다. 일부 색상은 2026년 12월 28일까지 할인 표시가 있어요.'));
+  assert.ok(!dated('2026년 12월 기준으로는 갤럭시 S26 울트라를 추천해요. 값은 170만 원이에요.'));
+});
+test('다른 제품의 가격, 가격 차이, 다른 가게 가격을 이 제품 가격으로 읽지 않는다', () => {
+  for (const t of ['에어팟 프로 3가 무난해요. 예산이 적으면 3만 원대 이어폰도 있어요', '에어팟 프로 3보다 15만 원 저렴합니다', '에어팟 프로 3, 낫싱 이어, 갤럭시 버즈: 5만 원, 20만 원', '에어팟 프로 3 (다나와 291,000원)', '에어팟 프로 3 같은 1~3만 원대 모델']) assert.equal(findPrice(t, A, [A]), null, t);
+  assert.equal(findPrice('에어팟 프로 3: 노이즈캔슬링, 8시간, 369,000원', A, [A]).price, 369000);
+  assert.equal(parsePrice('10만 원 후반대'), 150000);
 });

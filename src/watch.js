@@ -1,6 +1,7 @@
 // 담아 둔 제품: { 제품 id: 담을 때 AI가 말한 가격 }
-export const readWatch = () => { try { return JSON.parse(localStorage.getItem('watch')) ?? {}; } catch { return {}; } };
-export const saveWatch = (w) => { try { localStorage.setItem('watch', JSON.stringify(w)); return true; } catch { return false; } };
+import { readWatch, write } from './store.js';
+export { readWatch };
+export const saveWatch = (w) => write('watch', w);
 /** 담은 뒤 AI 가격이 어떻게 됐는지 */
 export function watchText(before, now, short) {
   if (!now) return '이번 주에는 가격을 말한 AI가 없어요';

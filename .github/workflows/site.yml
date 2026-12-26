@@ -1,4 +1,5 @@
 # main에 올라오면 배포한다. 월·화요일 아침에는 GenRank.com의 새 주 측정을 다시 읽어 갱신한다.
+# 남이 만든 도구는 태그 대신 커밋 번호로 고정한다. 태그는 나중에 다른 코드로 바뀔 수 있다.
 name: site
 on:
   push:
@@ -6,10 +7,7 @@ on:
   schedule:
     - cron: '0 0 * * 1,2' # 한국 시간 월·화 09:00
   workflow_dispatch:
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+permissions: {}
 concurrency:
   group: site
   cancel-in-progress: false
@@ -17,9 +15,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write # 새 자료 저장. 배포 권한은 없다
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false # 테스트와 빌드가 저장소 쓰기 권한을 보지 못하게 한다
+          fetch-depth: 0 # 지난 커밋까지 키를 찾는다
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
       - run: npm test
@@ -28,23 +31,34 @@ jobs:
         run: npm run update
         env:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+      - name: 새 자료로 다시 검사. 이상하면 배포하지 않고 지금 사이트를 지킨다
+        if: github.event_name != 'push'
+        run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: dist
       - name: 바뀐 자료 저장
         if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git add data
-          git diff --cached --quiet || (git commit -m "GenRank.com 새 측정 반영" && git push)
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
+          git diff --cached --quiet && exit 0
+          git commit -m "GenRank.com 새 측정 반영"
+          git -c credential.helper= -c credential.helper='!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f' push origin HEAD:main
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - id: d
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

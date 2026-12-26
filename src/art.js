@@ -6,6 +6,7 @@ export const ART = {
   phone: g('<rect x="34" y="6" width="52" height="108" rx="10"/><rect x="39" y="12" width="42" height="96" rx="6" fill="#dfe3e9"/><path d="M55 19h10"/>'),
   fold: g('<path d="M60 14 18 22v84l42-8 42 8V22z"/><path d="M60 20 24 27v71l36-7 36 7V27z" fill="#dfe3e9"/><path d="M60 14v84"/>'),
   buds: g('<path d="M22 66h76v24a18 18 0 0 1-18 18H40a18 18 0 0 1-18-18z"/><path d="M22 66a16 16 0 0 1 16-14h44a16 16 0 0 1 16 14"/><path d="M34 52V26a10 10 0 1 1 10 10v16M86 52V26a10 10 0 1 0-10 10v16"/><path d="M57 80h6"/>'),
+  headphone: g('<path d="M22 72V58a38 38 0 0 1 76 0v14"/><rect x="14" y="64" width="22" height="40" rx="10"/><rect x="84" y="64" width="22" height="40" rx="10"/>'),
   watch: g('<path d="M44 34 48 8h24l4 26M44 86l4 26h24l4-26"/><rect x="34" y="32" width="52" height="56" rx="16"/><rect x="41" y="39" width="38" height="42" rx="10" fill="#dfe3e9"/><path d="M60 50v11l8 5"/>'),
   speaker: g('<rect x="8" y="38" width="104" height="46" rx="23"/><circle cx="31" cy="61" r="13" fill="#dfe3e9"/><circle cx="89" cy="61" r="13" fill="#dfe3e9"/><path d="M54 61h12"/>'),
   turntable: g('<rect x="8" y="22" width="104" height="80" rx="6"/><circle cx="50" cy="62" r="31" fill="#dfe3e9"/><circle cx="50" cy="62" r="9"/><path d="M97 34v34L80 82"/>'),

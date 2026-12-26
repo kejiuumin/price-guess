@@ -1,7 +1,8 @@
+import { readDaily, readRecord, readSeen, write } from './store.js';
 import { judge, pickDeck, dailyDeck, today } from './game-rules.js';
 import { play, setupButton } from './sound.js';
 import { ART } from './art.js';
-import { esc, won, short, gapText, aiName, cleanQuote, questionUrl } from './format.js';
+import { esc, won, short, gapText, officialGap, safeUrl, aiName, cleanQuote, questionUrl } from './format.js';
 import { readWatch, watchText } from './watch.js';
 
 const ROUNDS = 5, MIN = 10000, MAX = 5000000, START = 100000;
@@ -47,25 +48,27 @@ function confetti(n = 46) {
 }
 
 let products, cats, week, deck, round, results;
-const seen = () => { try { return JSON.parse(localStorage.getItem('seen')) ?? []; } catch { return []; } };
-const remember = (ids) => { try { localStorage.setItem('seen', JSON.stringify(ids)); } catch { /* 저장이 막혀 있어도 게임은 된다 */ } };
+const seen = () => readSeen();
+const remember = (ids) => write('seen', ids);
 
-const record = () => { try { return JSON.parse(localStorage.getItem('record')) ?? { games: 0, best: 0 }; } catch { return { games: 0, best: 0 }; } };
+const record = () => readRecord();
 function saveRecord(wins) {
   const r = record();
-  try { localStorage.setItem('record', JSON.stringify({ games: r.games + 1, best: Math.max(r.best, wins) })); } catch { /* 기록 없이도 게임은 된다 */ }
+  write('record', { games: r.games + 1, best: Math.max(r.best, wins) });
 }
 
-const daily = () => { try { return JSON.parse(localStorage.getItem('daily')) ?? {}; } catch { return {}; } };
+const daily = () => readDaily();
 /** 오늘의 5문제는 하루 첫 결과만 기록하고, 매일 이어 하면 연속 일수가 쌓인다. */
 function saveDaily(line) {
   const d = daily(), day = today();
   if (d.date === day) return d;
   const next = { date: day, line, streak: d.date === today(-1) ? d.streak + 1 : 1, days: [...(d.days ?? (d.date ? [d.date] : [])), day].slice(-14) };
-  try { localStorage.setItem('daily', JSON.stringify(next)); } catch { /* 기록 없이도 된다 */ }
+  write('daily', next);
   return next;
 }
-const cheaper = () => products.filter((p) => p.ai.price < p.price * 0.99).length;
+/** AI가 정가나 큰 용량 값을 말했으면 틀린 게 아니다. 그런 제품은 승부가 억울해서 게임에 내지 않는다 */
+const fair = () => products.filter((p) => officialGap(p.ai.price, p) || Math.abs(p.ai.price - p.price) <= p.price * 0.01);
+const cheaper = () => products.filter((p) => officialGap(p.ai.price, p) < -p.price * 0.01).length;
 /** 주소가 #play면 게임, 아니면 메인. 뒤로 가기도 그대로 된다. */
 function route() {
   const hash = location.hash.match(/^#play(?:-(\w+))?$/);
@@ -105,9 +108,9 @@ const exact = (p) => judge(p.price, p.ai.price, p.price) === 'draw';
 let mode = 'all';
 function newGame() {
   // AI가 정답을 그대로 말한 제품은 이길 수 없으니 되도록 한 판에 하나만 낸다.
-  if (mode === 'today') deck = dailyDeck(products, exact, today(), ROUNDS);
+  if (mode === 'today') deck = dailyDeck(fair(), exact, today(), ROUNDS);
   else {
-    const pool = mode === 'all' ? products : products.filter((p) => p.cat === mode);
+    const pool = mode === 'all' ? fair() : fair().filter((p) => p.cat === mode);
     deck = pickDeck(pool, exact, seen(), ROUNDS);
   }
   round = 0; results = [];
@@ -188,14 +191,14 @@ function reveal(p, mine) {
       <div class="price"><span class="cap">${esc(p.name)} 공식몰 가격</span><div class="amount"><em id="answer" aria-label="${won(p.price)}">0</em><span>원</span></div></div>
       <div class="track" aria-hidden="true"><i class="goal"></i><i class="pin me" style="left:${at(mine)}%">나</i><i class="pin ai" style="left:${at(ai)}%">AI</i></div>
       <ul class="rows">
-        <li><span>나</span><b>${won(mine)}</b><span class="gap">${gapText(mine, p.price)}</span></li>
-        <li><span>${esc(aiName(p.ai.ais))}</span><b>${won(ai)}</b><span class="gap">${gapText(ai, p.price)}</span></li>
+        <li><span>나</span><b>${won(mine)}</b><span class="gap">${gapText(mine, p)}</span></li>
+        <li><span>${esc(aiName(p.ai.ais))}</span><b>${won(ai)}</b><span class="gap">${gapText(ai, p)}</span></li>
       </ul>
     </div>
     <div class="links">
-      <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.mall)} 공식몰에서 보기</a> (${checkedAt} 확인)${p.memberPrice ? `<br>회원으로 로그인하면 ${won(p.memberPrice)}이지만, 회원 할인은 정답에서 뺐어요.` : ''}
+      <a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">${esc(p.mall)} 공식몰에서 보기</a> (${esc(p.checked ?? checkedAt)} 확인)${p.memberPrice ? `<br>회원으로 로그인하면 ${won(p.memberPrice)}이지만, 회원 할인은 정답에서 뺐어요.` : ''}
       <br><a href="p/${p.id}/">이 제품 가격 자세히 보기</a>
-      <details><summary>AI가 실제로 한 말</summary>${p.ai.said.map((s) => `<blockquote><strong>${esc(s.ai)}</strong> ${won(s.price)}<br>${esc(cleanQuote(s.quote))}<br><a href="${questionUrl(s.slug)}" target="_blank" rel="noopener">GenRank.com 질문: ${esc(s.question)}</a> (${s.measuredAt} 측정)</blockquote>`).join('')}</details>
+      <details><summary>AI가 실제로 한 말</summary>${p.ai.said.map((s) => `<blockquote><strong>${esc(s.ai)}</strong> ${won(s.price)}<br>${esc(cleanQuote(s.quote))}<br><a href="${questionUrl(s.slug)}" target="_blank" rel="noopener">GenRank.com 질문: ${esc(s.question)}</a> (${esc(s.measuredAt)} 측정)</blockquote>`).join('')}</details>
     </div>
     <button class="go">${last ? '결과 보기' : '다음 제품'}</button>`;
   $('#game .go').onclick = () => { stopTimers(); round++; last ? finish() : ask(); scrollTo(0, 0); };
@@ -274,6 +277,8 @@ try {
   route();
 } catch {
   clearTimeout(slow); removeEventListener('hashchange', waiting);
-  $('#home').hidden = true; $('#game').hidden = false; document.body.classList.remove('home');
-  $('#game').innerHTML = '<p class="msg" role="alert">문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p><button class="go" onclick="location.reload()">다시 불러오기</button><a class="go second" href="check/">제품별 가격 먼저 보기</a>';
+  // 게임만 못 여는 것이니 첫 화면의 채점과 찾기는 그대로 쓸 수 있게 둔다
+  addEventListener('hashchange', waiting); waiting();
+  $('#game').innerHTML = '<p class="msg" role="alert">문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p><button class="go" id="reload">다시 불러오기</button><a class="go second" href="check/">제품별 가격 먼저 보기</a>';
+  $('#reload').onclick = () => location.reload();
 }

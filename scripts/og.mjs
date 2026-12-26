@@ -19,7 +19,7 @@ const jobs = [
 await mkdir(new URL('og/', root), { recursive: true });
 const tmp = new URL('og/_tmp.html', root);
 await writeFile(tmp, `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:P;src:url(../src/fonts/PretendardVariable.woff2);font-weight:45 920}
+@font-face{font-family:P;src:url(../src/fonts/Pretendard-core.woff2);font-weight:45 920}
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:#ffd60a;color:#16181d;font-family:P;padding:64px 70px;display:flex;flex-direction:column;justify-content:space-between;word-break:keep-all}
 h1{font-size:92px;font-weight:900;letter-spacing:-.045em;line-height:1.12}p{font-size:34px;font-weight:700}
 div{display:flex;justify-content:space-between;align-items:flex-end}section{display:flex;gap:18px}span{background:#fff;border-radius:26px;width:210px;height:210px;display:grid;place-items:center}svg{width:156px;height:156px}</style><h1></h1><div><p></p><section></section></div>`);
