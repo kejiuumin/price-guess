@@ -140,7 +140,8 @@ flowchart LR
 
 기능 요구사항 16개와 비기능 요구사항 14개를 우선순위, 코드 위치, 확인한 방법과 함께 정리했습니다. IFPUG 방식으로 직접 센 기능점수는 약 103점입니다(품질이 아니라 규모를 나타내는 값).
 
-자세한 표: [docs/requirements.md](docs/requirements.md)
+- 자세한 표: [docs/requirements.md](docs/requirements.md)
+- 설계 다이어그램 6개(유스케이스, 구성, 순서, 활동 2개, 자료): [docs/design.md](docs/design.md)
 
 ## 실행하기
 
@@ -165,7 +166,7 @@ src/        화면에서 도는 코드 (read.js 가격 읽기, grade.js 채점, 
 scripts/    GenRank.com 자료 받기, 페이지 만들기, 미리보기 서버, 휴대폰 점검
 data/       AI 가격 기록과 직접 확인한 공식몰 가격
 tests/      자동 테스트 46개
-docs/       요구사항 명세, 휴대폰 점검 기록
+docs/       요구사항 명세, 설계 다이어그램, 휴대폰 점검 기록
 og/         공유할 때 보이는 그림
 .github/    테스트, 매주 갱신, 배포
 ```
